@@ -2,6 +2,7 @@ package dev.configtrace.intellij;
 
 import com.intellij.openapi.application.ReadAction;
 import com.intellij.openapi.fileEditor.FileDocumentManager;
+import com.intellij.openapi.progress.ProgressManager;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.project.ProjectUtil;
 import com.intellij.openapi.util.io.FileUtil;
@@ -55,8 +56,13 @@ final class ConfigFileCollector {
         return FileUtil.getLocationRelativeToUserHome(root.getPresentableUrl());
     }
 
+    /**
+     * Reads the configuration files under a non-blocking read action: a pending write action (such as
+     * typing in an editor) cancels and restarts it instead of waiting for it, so the UI never freezes.
+     * The body has no side effects, so a restart is safe.
+     */
     static Collected collect(VirtualFile root) {
-        return ReadAction.compute(() -> {
+        return ReadAction.nonBlocking(() -> {
             List<ConfigurationFile> files = new ArrayList<>();
             List<Diagnostic> diagnostics = new ArrayList<>();
             if (root == null || !root.isValid() || !root.isDirectory()) {
@@ -64,6 +70,7 @@ final class ConfigFileCollector {
             }
             FileDocumentManager documents = FileDocumentManager.getInstance();
             for (VirtualFile child : root.getChildren()) {
+                ProgressManager.checkCanceled();
                 if (child.isDirectory()
                         || child.is(VFileProperty.SYMLINK)
                         || !ConfigurationFile.isSupportedFileName(child.getName())) {
@@ -79,6 +86,6 @@ final class ConfigFileCollector {
                 }
             }
             return new Collected(files, diagnostics);
-        });
+        }).executeSynchronously();
     }
 }

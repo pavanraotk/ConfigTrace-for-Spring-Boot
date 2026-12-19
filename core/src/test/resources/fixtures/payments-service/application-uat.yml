@@ -1,0 +1,3 @@
+# Explicit override with the same value as base
+payment:
+  timeout: 5000

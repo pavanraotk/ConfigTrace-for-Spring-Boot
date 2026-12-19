@@ -1,0 +1,9 @@
+payment:
+  api-url: https://dev.example.com
+
+feature:
+  newCheckout: true
+
+logging:
+  level:
+    root: DEBUG

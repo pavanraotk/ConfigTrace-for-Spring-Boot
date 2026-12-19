@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payments
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payments
+    password: local-only-password
+
+payment:
+  timeout: 5000
+  apiUrl: https://sandbox.example.com
+  retry:
+    max-attempts: 3
+
+feature:
+  new-checkout: false

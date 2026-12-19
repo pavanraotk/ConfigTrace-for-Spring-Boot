@@ -1,0 +1,9 @@
+server:
+  port: 8080
+allowed:
+  origins:
+    - https://a.example.com
+    - https://b.example.com
+spring:
+  config:
+    import: optional:configserver:http://config:8888

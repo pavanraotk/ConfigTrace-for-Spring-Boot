@@ -1,0 +1,376 @@
+package dev.configtrace.intellij;
+
+import com.intellij.icons.AllIcons;
+import com.intellij.openapi.ide.CopyPasteManager;
+import com.intellij.openapi.Disposable;
+import com.intellij.openapi.actionSystem.ActionManager;
+import com.intellij.openapi.actionSystem.ActionToolbar;
+import com.intellij.openapi.actionSystem.ActionUpdateThread;
+import com.intellij.openapi.actionSystem.AnActionEvent;
+import com.intellij.openapi.actionSystem.CommonShortcuts;
+import com.intellij.openapi.actionSystem.DefaultActionGroup;
+import com.intellij.openapi.fileChooser.FileChooser;
+import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
+import com.intellij.openapi.fileEditor.OpenFileDescriptor;
+import com.intellij.openapi.progress.ProgressIndicator;
+import com.intellij.openapi.progress.Task;
+import com.intellij.openapi.project.DumbAwareAction;
+import com.intellij.openapi.project.Project;
+import com.intellij.openapi.ui.SimpleToolWindowPanel;
+import com.intellij.openapi.vfs.LocalFileSystem;
+import com.intellij.openapi.vfs.VirtualFile;
+import com.intellij.ui.DocumentAdapter;
+import com.intellij.ui.JBSplitter;
+import com.intellij.ui.SearchTextField;
+import com.intellij.ui.components.JBCheckBox;
+import com.intellij.ui.components.JBLabel;
+import com.intellij.ui.components.JBList;
+import com.intellij.ui.components.JBScrollPane;
+import com.intellij.ui.table.JBTable;
+import com.intellij.util.ui.JBUI;
+import com.intellij.util.ui.StatusText;
+import dev.configtrace.core.analysis.ConfigurationAnalyzer;
+import dev.configtrace.core.export.MatrixExporter;
+import dev.configtrace.core.model.ComparisonCell;
+import dev.configtrace.core.model.ComparisonRequest;
+import dev.configtrace.core.model.ComparisonResult;
+import dev.configtrace.core.model.ComparisonRow;
+import dev.configtrace.core.model.ComparisonStatus;
+import dev.configtrace.core.model.Diagnostic;
+import dev.configtrace.core.model.Origin;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import javax.swing.DefaultListModel;
+import javax.swing.Icon;
+import javax.swing.JPanel;
+import javax.swing.RowFilter;
+import javax.swing.event.DocumentEvent;
+import javax.swing.table.TableRowSorter;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.TestOnly;
+
+/**
+ * The ConfigTrace tool window: root selector, refresh, summary, search, filters, matrix and
+ * diagnostics (PRD section 9). Analysis runs in a cancellable background task (NFR-001).
+ */
+final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable {
+
+    private final Project project;
+    private final ConfigurationAnalyzer analyzer = new ConfigurationAnalyzer();
+
+    private final MatrixTableModel tableModel = new MatrixTableModel();
+    private final JBTable table = new JBTable(tableModel);
+    private final TableRowSorter<MatrixTableModel> sorter = new TableRowSorter<>(tableModel);
+    private final Set<String> revealedKeys = new HashSet<>();
+
+    private final SearchTextField search = new SearchTextField(false);
+    private final JBCheckBox absentFilter = new JBCheckBox("Absent");
+    private final JBCheckBox differentFilter = new JBCheckBox("Different");
+    private final JBCheckBox inheritedFilter = new JBCheckBox("Inherited");
+    private final JBCheckBox unknownFilter = new JBCheckBox("Unknown / unsupported");
+    private final JBLabel rootLabel = new JBLabel();
+    private final JBLabel summaryLabel = new JBLabel();
+    private final DefaultListModel<String> diagnosticsModel = new DefaultListModel<>();
+
+    private VirtualFile root;
+    private ComparisonResult result;
+    private int generation;
+    private boolean disposed;
+
+    ConfigTracePanel(Project project) {
+        this(project, ConfigFileCollector.defaultRoot(project));
+    }
+
+    ConfigTracePanel(Project project, VirtualFile root) {
+        super(true, true);
+        this.project = project;
+        this.root = root;
+
+        table.setRowSorter(sorter);
+        table.setDefaultRenderer(Object.class, new MatrixCellRenderer(revealedKeys));
+        table.setShowGrid(false);
+        table.getEmptyText().setText("Refresh to analyse configuration");
+        table.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    navigateToSelectedCell();
+                }
+            }
+        });
+
+        search.addDocumentListener(new DocumentAdapter() {
+            @Override
+            protected void textChanged(@NotNull DocumentEvent e) {
+                applyFilters();
+            }
+        });
+        for (JBCheckBox filter : List.of(absentFilter, differentFilter, inheritedFilter, unknownFilter)) {
+            filter.addActionListener(e -> applyFilters());
+        }
+
+        JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, JBUI.scale(8), 0));
+        filters.add(search);
+        filters.add(new JBLabel("Show only:"));
+        filters.add(absentFilter);
+        filters.add(differentFilter);
+        filters.add(inheritedFilter);
+        filters.add(unknownFilter);
+
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBorder(JBUI.Borders.empty(4, 8));
+        JPanel info = new JPanel(new FlowLayout(FlowLayout.LEFT, JBUI.scale(16), 0));
+        info.add(rootLabel);
+        info.add(summaryLabel);
+        header.add(info, BorderLayout.NORTH);
+        header.add(filters, BorderLayout.SOUTH);
+
+        JBSplitter splitter = new JBSplitter(true, 0.8f);
+        splitter.setFirstComponent(new JBScrollPane(table));
+        JBList<String> diagnostics = new JBList<>(diagnosticsModel);
+        diagnostics.getEmptyText().setText("No diagnostics");
+        splitter.setSecondComponent(new JBScrollPane(diagnostics));
+
+        JPanel content = new JPanel(new BorderLayout());
+        content.add(header, BorderLayout.NORTH);
+        content.add(splitter, BorderLayout.CENTER);
+        setContent(content);
+        setToolbar(createToolbar().getComponent());
+        updateRootLabel();
+    }
+
+    private ActionToolbar createToolbar() {
+        DefaultActionGroup group = new DefaultActionGroup();
+        group.add(action("Refresh", "Re-analyse configuration, including unsaved edits", AllIcons.Actions.Refresh, this::refresh));
+        group.add(action("Choose Configuration Folder…", "Analyse a different configuration root", AllIcons.Nodes.Folder, this::chooseRoot));
+        group.addSeparator();
+
+        DumbAwareAction copyMarkdown = action("Copy as Markdown", "Copy selected or visible rows as a Markdown table (secrets masked)",
+                AllIcons.Actions.Copy, () -> copy(MatrixExporter.Format.MARKDOWN));
+        copyMarkdown.registerCustomShortcutSet(CommonShortcuts.getCopy(), table, this);
+        group.add(copyMarkdown);
+        group.add(action("Copy as TSV", "Copy selected or visible rows as tab-separated values (secrets masked)",
+                AllIcons.FileTypes.Text, () -> copy(MatrixExporter.Format.TSV)));
+        group.add(action("Reveal or Mask Selected Values", "Toggle masking of the selected sensitive rows",
+                AllIcons.Actions.Show, this::toggleReveal));
+
+        ActionToolbar toolbar = ActionManager.getInstance().createActionToolbar("ConfigTrace", group, false);
+        toolbar.setTargetComponent(this);
+        return toolbar;
+    }
+
+    private static DumbAwareAction action(String text, String description, Icon icon, Runnable runnable) {
+        return new DumbAwareAction(text, description, icon) {
+            @Override
+            public void actionPerformed(@NotNull AnActionEvent e) {
+                runnable.run();
+            }
+
+            @Override
+            public @NotNull ActionUpdateThread getActionUpdateThread() {
+                return ActionUpdateThread.EDT;
+            }
+        };
+    }
+
+    /** Re-discovers files, re-parses them and rebuilds the matrix (FR-010). */
+    void refresh() {
+        int current = ++generation;
+        VirtualFile analysedRoot = root;
+        table.getEmptyText().setText("Analysing configuration…");
+
+        new Task.Backgroundable(project, "Analysing Spring Boot configuration", true) {
+            private ComparisonResult analysed;
+            private List<Diagnostic> collectionDiagnostics = List.of();
+
+            @Override
+            public void run(@NotNull ProgressIndicator indicator) {
+                ConfigFileCollector.Collected collected = ConfigFileCollector.collect(analysedRoot);
+                collectionDiagnostics = collected.diagnostics();
+                String rootPath = ConfigFileCollector.displayPath(project, analysedRoot);
+                // TODO(US-010): profile selection control; all discovered profiles are compared for now.
+                analysed = analyzer.analyze(ComparisonRequest.allProfiles(rootPath, collected.files()), indicator::isCanceled);
+            }
+
+            @Override
+            public void onSuccess() {
+                if (!disposed && current == generation) {
+                    show(analysed, collectionDiagnostics);
+                }
+            }
+
+            @Override
+            public void onCancel() {
+                if (!disposed && current == generation) {
+                    table.getEmptyText().setText("Analysis cancelled");
+                }
+            }
+        }.queue();
+    }
+
+    private void show(ComparisonResult analysed, List<Diagnostic> collectionDiagnostics) {
+        result = analysed;
+        tableModel.setResult(analysed);
+        applyFilters();
+
+        diagnosticsModel.clear();
+        for (Diagnostic d : collectionDiagnostics) {
+            diagnosticsModel.addElement(format(d));
+        }
+        for (Diagnostic d : analysed.diagnostics()) {
+            diagnosticsModel.addElement(format(d));
+        }
+
+        long different = analysed.count(ComparisonStatus.DIFFERENT);
+        long absent = analysed.count(ComparisonStatus.ABSENT);
+        long unknown = analysed.count(ComparisonStatus.UNKNOWN);
+        summaryLabel.setText(analysed.rows().size() + " properties · " + analysed.selectedProfiles().size() + " profiles · "
+                + different + " different · " + absent + " absent · " + unknown + " unknown"
+                + (analysed.complete() ? "" : " · analysis incomplete, see diagnostics"));
+        summaryLabel.setIcon(analysed.complete() ? null : AllIcons.General.Warning);
+
+        StatusText empty = table.getEmptyText();
+        if (root == null || !root.isValid()) {
+            empty.setText("Configuration folder " + ConfigFileCollector.DEFAULT_ROOT + " not found. Choose a folder from the toolbar.");
+        } else if (analysed.rows().isEmpty() && analysed.discoveredProfiles().isEmpty() && analysed.diagnostics().size() <= 1) {
+            empty.setText("No supported configuration files (application*.yml, *.yaml, *.properties) found");
+        } else {
+            empty.setText("No properties match the current search and filters");
+        }
+    }
+
+    private void applyFilters() {
+        String query = search.getText().trim().toLowerCase(Locale.ROOT);
+        boolean absent = absentFilter.isSelected();
+        boolean different = differentFilter.isSelected();
+        boolean inherited = inheritedFilter.isSelected();
+        boolean unknown = unknownFilter.isSelected();
+        boolean anyStatusFilter = absent || different || inherited || unknown;
+
+        sorter.setRowFilter(new RowFilter<>() {
+            @Override
+            public boolean include(Entry<? extends MatrixTableModel, ? extends Integer> entry) {
+                ComparisonRow row = tableModel.row(entry.getIdentifier());
+                // Search keys only, never values (FR-007).
+                if (!query.isEmpty() && !row.key().toLowerCase(Locale.ROOT).contains(query)) {
+                    return false;
+                }
+                if (!anyStatusFilter) {
+                    return true;
+                }
+                return (absent && row.has(ComparisonStatus.ABSENT))
+                        || (different && row.has(ComparisonStatus.DIFFERENT))
+                        || (inherited && row.hasOrigin(Origin.INHERITED))
+                        || (unknown && row.has(ComparisonStatus.UNKNOWN));
+            }
+        });
+    }
+
+    private void navigateToSelectedCell() {
+        int viewRow = table.getSelectedRow();
+        int viewColumn = table.getSelectedColumn();
+        if (viewRow < 0 || viewColumn < 0) {
+            return;
+        }
+        int modelColumn = table.convertColumnIndexToModel(viewColumn);
+        ComparisonCell cell = tableModel.cellAt(table.convertRowIndexToModel(viewRow), modelColumn);
+        if (cell == null || cell.source() == null) {
+            return; // FR-008: no valid source location
+        }
+        VirtualFile file = LocalFileSystem.getInstance().findFileByPath(cell.source().filePath());
+        if (file != null) {
+            new OpenFileDescriptor(project, file, Math.max(cell.source().line() - 1, 0), 0).navigate(true);
+        }
+    }
+
+    private void chooseRoot() {
+        VirtualFile chosen = FileChooser.chooseFile(
+                FileChooserDescriptorFactory.createSingleFolderDescriptor(), project, root);
+        if (chosen != null) {
+            root = chosen;
+            revealedKeys.clear();
+            updateRootLabel();
+            refresh();
+        }
+    }
+
+    void copy(MatrixExporter.Format format) {
+        if (result == null) {
+            return;
+        }
+        List<ComparisonRow> rows = new ArrayList<>();
+        int[] selected = table.getSelectedRows();
+        if (selected.length > 0) {
+            for (int viewRow : selected) {
+                rows.add(tableModel.row(table.convertRowIndexToModel(viewRow)));
+            }
+        } else {
+            for (int viewRow = 0; viewRow < table.getRowCount(); viewRow++) {
+                rows.add(tableModel.row(table.convertRowIndexToModel(viewRow)));
+            }
+        }
+        String text = MatrixExporter.export(format, result.configurationRoot(), tableModel.profiles(), rows);
+        CopyPasteManager.getInstance().setContents(new StringSelection(text));
+    }
+
+    private void toggleReveal() {
+        for (int viewRow : table.getSelectedRows()) {
+            ComparisonRow row = tableModel.row(table.convertRowIndexToModel(viewRow));
+            if (row.sensitive() && !revealedKeys.remove(row.key())) {
+                revealedKeys.add(row.key());
+            }
+        }
+        table.repaint();
+    }
+
+    private void updateRootLabel() {
+        rootLabel.setText("Configuration folder: " + (root == null
+                ? ConfigFileCollector.DEFAULT_ROOT + " (not found)"
+                : ConfigFileCollector.displayPath(project, root)));
+    }
+
+    private static String format(Diagnostic d) {
+        String location = d.filePath() == null ? "" : d.filePath().substring(d.filePath().lastIndexOf('/') + 1)
+                + (d.line() > 0 ? ":" + d.line() : "") + " · ";
+        return d.severity() + " · " + location + d.message();
+    }
+
+    @TestOnly
+    JBTable table() {
+        return table;
+    }
+
+    @TestOnly
+    SearchTextField search() {
+        return search;
+    }
+
+    @TestOnly
+    JBCheckBox differentFilter() {
+        return differentFilter;
+    }
+
+    @TestOnly
+    ComparisonResult result() {
+        return result;
+    }
+
+    @TestOnly
+    Set<String> revealedKeys() {
+        return revealedKeys;
+    }
+
+    @Override
+    public void dispose() {
+        disposed = true;
+        revealedKeys.clear();
+    }
+}

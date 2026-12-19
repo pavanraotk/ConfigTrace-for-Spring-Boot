@@ -1,0 +1,27 @@
+<idea-plugin>
+    <id>dev.configtrace</id>
+    <name>ConfigTrace for Spring Boot</name>
+    <vendor>Pavan Rao</vendor>
+
+    <description><![CDATA[
+    A trustworthy, read-only view of your Spring Boot configuration.
+    <ul>
+      <li>Compare <code>application.yml</code>, <code>application.yaml</code> and <code>application.properties</code>
+          across every profile in one matrix.</li>
+      <li>See where each value comes from: inherited, override, profile-only or absent.</li>
+      <li>Jump to the line that declares any value.</li>
+      <li>Sensitive values are masked by default, including in anything you copy.</li>
+      <li>Invalid files and unsupported Spring features are always reported, never silently ignored.</li>
+    </ul>
+    Works offline, never runs your application and never modifies your files.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="ConfigTrace"
+                    anchor="bottom"
+                    icon="AllIcons.Nodes.ConfigFolder"
+                    factoryClass="dev.configtrace.intellij.ConfigTraceToolWindowFactory"/>
+    </extensions>
+</idea-plugin>

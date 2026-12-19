@@ -1,5 +1,7 @@
 # ConfigTrace for Spring Boot
 
+[![Build](https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot/actions/workflows/build.yml/badge.svg)](https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot/actions/workflows/build.yml)
+
 An IntelliJ IDEA plugin that gives you a trustworthy, read-only view of your Spring Boot configuration: see where every value comes from across every profile, and know exactly what could not be analysed.
 
 > **Status:** pre-release, in design. Nothing is published yet. See the [product requirements](docs/product-requirements.md) for the planned scope.
@@ -91,6 +93,8 @@ Requires JDK 21. The Gradle wrapper downloads everything else, including the Int
 ```
 
 To try the plugin in your own IntelliJ IDEA (2025.3 or newer), build the ZIP, then go to **Settings → Plugins → ⚙ → Install Plugin from Disk…** and restart. With no Spring Boot project to hand, run `./gradlew :intellij-plugin:runIdeExample`, which opens [`examples/payments-service`](examples/) in a sandbox IDE (add `-Pexample=broken-service` for the diagnostics example).
+
+Releases are built, signed and published to the JetBrains Marketplace by GitHub Actions. See [docs/releasing.md](docs/releasing.md).
 
 ## Licence
 

@@ -138,7 +138,7 @@ Points of difference ConfigTrace can realistically defend:
 
 The earlier working title, "Spring Config Lens", was too close to *YamlLens* and the "YAML Lens" feature inside Spring Config Table, which come from the same author. It also started with a third-party trademark, which the JetBrains Marketplace approval guidelines discourage.
 
-**Decision:** the product is renamed **ConfigTrace for Spring Boot** (short form: ConfigTrace). "Trace" reflects the positioning: showing where every value comes from. Availability on the Marketplace, GitHub and as a domain still needs confirming (PRD open decision #7).
+**Decision:** the product is renamed **ConfigTrace for Spring Boot** (short form: ConfigTrace). "Trace" reflects the positioning: showing where every value comes from. Availability was checked on 2026-12-20 (PRD decision #7): the name is free on the Marketplace, and the plugin ID uses `io.github.pavanraotk.configtrace` because no domain is owned.
 
 ### 6.4 Validation before substantial build
 

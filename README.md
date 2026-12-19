@@ -23,6 +23,7 @@ Planned for v0.1.0:
 - **Origin of every value:** Inherited, Override, Profile-only, Absent or Unsupported, shown separately from the row's comparison status (Same, Different, Absent or Unknown).
 - **Spring relaxed binding:** `apiUrl`, `api-url` and `api_url` are treated as the same property.
 - **Go to source:** jump from any cell to the line that declares the value.
+- **Choose profiles:** compare all profiles or just the ones you pick; your choice survives a refresh.
 - **Search and filters:** search by key, and filter by absent, differing, inherited or unsupported values.
 - **Secrets masked by default:** in the matrix, in search, and in anything you copy.
 - **Copy to clipboard:** copy rows as a Markdown table or tab-separated values, ready to paste into a PR or spreadsheet.

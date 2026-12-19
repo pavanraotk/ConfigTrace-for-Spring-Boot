@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>dev.configtrace</id>
+    <id>io.github.pavanraotk.configtrace</id>
     <name>ConfigTrace for Spring Boot</name>
     <vendor>Pavan Rao</vendor>
 
@@ -22,6 +22,6 @@
         <toolWindow id="ConfigTrace"
                     anchor="bottom"
                     icon="AllIcons.Nodes.ConfigFolder"
-                    factoryClass="dev.configtrace.intellij.ConfigTraceToolWindowFactory"/>
+                    factoryClass="io.github.pavanraotk.configtrace.intellij.ConfigTraceToolWindowFactory"/>
     </extensions>
 </idea-plugin>

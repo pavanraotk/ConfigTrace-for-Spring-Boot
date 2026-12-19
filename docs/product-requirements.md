@@ -830,7 +830,7 @@ The following decisions require confirmation during technical design:
 4. Handling of duplicate property keys.
 5. Supported configuration file size limits.
 6. Exact sensitive key detection rules.
-7. Confirmation that "ConfigTrace" is available on the Marketplace, GitHub and as a domain, and does not conflict with existing trademarks.
+7. ~~Confirmation that "ConfigTrace" is available on the Marketplace, GitHub and as a domain, and does not conflict with existing trademarks.~~ **Decided (2026-12-20):** keep the name. No Marketplace plugin uses it; unrelated small GitHub projects do, and `configtrace.com` is registered by someone else. Because no domain is owned, the plugin ID and Java packages use `io.github.pavanraotk.configtrace`.
 8. Final open-source licence selection.
 9. Validation of the positioning in section 3 through hands-on evaluation of competing plugins (see `docs/competitor-analysis.md`, section 6.4).
 10. Whether the CLI (planned for v0.2.0) should ship earlier, alongside v0.1.x.

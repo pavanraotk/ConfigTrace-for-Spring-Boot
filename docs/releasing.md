@@ -17,21 +17,15 @@ The version comes from the release tag. `gradle.properties` keeps `0.1.0-SNAPSHO
 
 ## Before the first release (one time)
 
-### 1. Confirm the plugin ID and name
+The Marketplace accepts automated uploads only for plugins that already exist there, so the first version is uploaded by hand. Do these steps in order.
 
-The plugin ID in `plugin.xml` (currently `dev.configtrace`) **can never be changed after the first upload**. Confirm the name and ID first (PRD open decision #7). The vendor shown on the Marketplace comes from `<vendor>` in `plugin.xml`.
+### 1. Check the plugin ID and name
 
-### 2. Upload the first version by hand
+The plugin ID in `plugin.xml` is `io.github.pavanraotk.configtrace`. It is based on the GitHub account, so no domain is needed, and it **can never be changed after the first upload**. The name shown on the Marketplace comes from `<name>`, and the vendor from `<vendor>`.
 
-The Marketplace accepts automated uploads only for plugins that already exist there.
+### 2. Create a signing certificate
 
-1. Build the ZIP: `./gradlew :intellij-plugin:buildPlugin -Pversion=0.1.0`.
-2. Sign in at <https://plugins.jetbrains.com>, choose **Upload plugin** and upload `intellij-plugin/build/distributions/ConfigTrace-0.1.0.zip`.
-3. Wait for JetBrains' review. Approval is manual and can take a few working days.
-
-### 3. Create a signing certificate
-
-Marketplace plugins must be signed. Create a private key and a self-signed certificate on your own machine. Keep both out of the repository.
+Marketplace plugins should be signed, and every version should be signed with the same key. Create a private key and a self-signed certificate on your own machine. Keep both out of the repository.
 
 ```sh
 openssl genpkey -aes-256-cbc -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:4096
@@ -40,11 +34,28 @@ openssl req -key private.pem -new -x509 -days 3650 -out chain.crt
 
 The first command asks for a password: that is `PRIVATE_KEY_PASSWORD`. Store the key, the certificate and the password in your password manager. Losing them means later versions are signed with a different key.
 
-### 4. Create a Marketplace token
+### 3. Build and sign the first version
+
+In the folder that holds the key and certificate (the quotes keep the password out of shell expansion; type your own):
+
+```sh
+export CERTIFICATE_CHAIN="$(cat chain.crt)"
+export PRIVATE_KEY="$(cat private.pem)"
+export PRIVATE_KEY_PASSWORD='your key password'
+./gradlew :intellij-plugin:signPlugin -Pversion=0.1.0
+```
+
+The signed ZIP is `intellij-plugin/build/distributions/ConfigTrace-0.1.0-signed.zip`. Install it once in your own IntelliJ (**Settings → Plugins → ⚙ → Install Plugin from Disk…**) as a last check.
+
+### 4. Upload it by hand
+
+Sign in at <https://plugins.jetbrains.com>, choose **Upload plugin** and upload the signed ZIP. Fill in the license (Apache 2.0), the source code link and the tags. JetBrains reviews new plugins by hand, which can take a few working days.
+
+### 5. Create a Marketplace token
 
 At <https://plugins.jetbrains.com/author/me/tokens>, create a permanent token. This is `PUBLISH_TOKEN`.
 
-### 5. Add the GitHub secrets
+### 6. Add the GitHub secrets
 
 In the repository, go to **Settings → Environments → New environment** and create `jetbrains-marketplace`. Add these as environment secrets:
 
@@ -56,6 +67,10 @@ In the repository, go to **Settings → Environments → New environment** and c
 | `PRIVATE_KEY_PASSWORD` | The key's password |
 
 Optionally, add yourself under **Required reviewers** on the environment, so every publish waits for your approval.
+
+### 7. Tag the first version on GitHub
+
+Draft a GitHub Release with tag `v0.1.0` on the commit you uploaded and publish it. The Marketplace already has 0.1.0, so the workflow's upload step fails on the duplicate version; everything before it (tests, verification, signing with the secrets) is still checked. Upload the signed ZIP from step 3 to the release by hand. From `v0.1.1` on, releases are fully automatic.
 
 ## Each release
 

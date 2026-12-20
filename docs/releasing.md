@@ -74,9 +74,10 @@ Draft a GitHub Release with tag `v0.1.0` on the commit you uploaded and publish 
 
 ## Each release
 
-1. Make sure the Build workflow is green on `main`.
-2. On GitHub, go to **Releases → Draft a new release**, create a tag such as `v0.1.1` on `main`, write the release notes, then choose **Publish release**.
-3. Watch the **Release** workflow. When it finishes, the version is uploaded to the Marketplace (pending JetBrains' review) and the signed ZIP is attached to the release.
+1. Add a section for the new version at the top of `<change-notes>` in `intellij-plugin/src/main/resources/META-INF/plugin.xml`, commit and push. The Marketplace shows these notes on the plugin page and in the IDE's update dialog.
+2. Make sure the Build workflow is green on `main`.
+3. On GitHub, go to **Releases → Draft a new release**, create a tag such as `v0.1.1` on `main`, write the release notes, then choose **Publish release**.
+4. Watch the **Release** workflow. When it finishes, the version is uploaded to the Marketplace (pending JetBrains' review) and the signed ZIP is attached to the release.
 
 If the workflow fails before the **Sign and publish** step, nothing has reached the Marketplace. Fix the problem, delete the release and its tag, and publish again. A version number can be uploaded to the Marketplace only once, so if publishing itself succeeded, release the fix as the next version.
 

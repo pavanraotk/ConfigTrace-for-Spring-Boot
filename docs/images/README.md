@@ -21,7 +21,7 @@ The copied-Markdown example in the main README is text taken from the engine's o
 
 ## Guidelines
 
-- **Use synthetic data only.** No real hostnames, credentials or employer code (PRD section 18).
+- **Use synthetic data only.** No real hostnames, credentials or company-specific values.
 - **Format:** PNG for screenshots; GIF under about 5 MB for animations. Crop to the tool window and use the default Light or Dark theme.
 - **No video files here.** Git keeps every version of a binary in history. Upload longer videos by dragging them into the README editor on github.com, which hosts them outside the repository, or use a YouTube link for the Marketplace.
 - **Re-capture** when the UI changes. Replacing a file keeps the old one in history, so avoid frequent re-captures of large images.

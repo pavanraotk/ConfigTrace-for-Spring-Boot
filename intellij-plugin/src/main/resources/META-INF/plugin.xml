@@ -4,17 +4,34 @@
     <vendor>Pavan Rao</vendor>
 
     <description><![CDATA[
-    A trustworthy, read-only view of your Spring Boot configuration.
+    <p>See where every Spring Boot configuration value comes from, across all your profiles, in one table.</p>
+    <p>ConfigTrace reads <code>application.yml</code>, <code>application.yaml</code> and <code>application.properties</code>,
+    plus their <code>application-{profile}</code> variants, and shows each property side by side for Base and every profile.</p>
     <ul>
-      <li>Compare <code>application.yml</code>, <code>application.yaml</code> and <code>application.properties</code>
-          across every profile in one matrix.</li>
-      <li>See where each value comes from: inherited, override, profile-only or absent.</li>
-      <li>Jump to the line that declares any value.</li>
-      <li>Sensitive values are masked by default, including in anything you copy.</li>
-      <li>Invalid files and unsupported Spring features are always reported, never silently ignored.</li>
+      <li><b>Origin of every value:</b> inherited, override, profile-only or absent, separate from whether the profiles agree.</li>
+      <li><b>Choose profiles</b> to compare, and <b>search and filter</b> to properties that are absent, different, inherited or unsupported.</li>
+      <li><b>Go to source:</b> double-click a cell to open the line that declares it.</li>
+      <li><b>Secrets masked by default</b>, in the table and in anything you copy.</li>
+      <li><b>Copy as Markdown or TSV</b>, ready to paste into a pull request or spreadsheet.</li>
+      <li><b>Unsaved edits included:</b> reads what's open in the editor, not just what's saved.</li>
+      <li><b>Honest diagnostics:</b> invalid files and Spring features ConfigTrace doesn't evaluate, such as
+          <code>spring.config.import</code>, are always reported, never silently ignored.</li>
     </ul>
-    Works offline, never runs your application and never modifies your files.
+    <p>Read-only and offline: it never modifies your files, never runs your application and makes no network calls.
+    Open it from <b>View → Tool Windows → ConfigTrace</b>.</p>
+    <p><a href="https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot#limitations">Limitations</a> ·
+    <a href="https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot">Source code</a> ·
+    <a href="https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot/issues">Report a problem</a></p>
+    <p><i>Spring and Spring Boot are trademarks of Broadcom Inc. ConfigTrace is an independent project, not affiliated with or endorsed by Broadcom.</i></p>
     ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>0.1.0</h3>
+    <ul>
+      <li>First release: comparison matrix for Base and every profile, value origins, profile selection,
+          search and filters, go to source, masked secrets, copy as Markdown or TSV, and diagnostics.</li>
+    </ul>
+    ]]></change-notes>
 
     <depends>com.intellij.modules.platform</depends>
 

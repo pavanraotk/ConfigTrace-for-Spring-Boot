@@ -4,7 +4,7 @@
 
 An IntelliJ IDEA plugin that gives you a trustworthy, read-only view of your Spring Boot configuration: see where every value comes from across every profile, and know exactly what could not be analysed.
 
-> **Status:** pre-release, in design. Nothing is published yet. See the [product requirements](docs/product-requirements.md) for the planned scope.
+> **Status:** version 0.1.0 is being prepared for the JetBrains Marketplace and is not published yet. Until then, you can [build it and install it from disk](#building).
 
 ![ConfigTrace comparison matrix for a payments service with dev, prod and uat profiles](docs/images/matrix.png)
 
@@ -18,7 +18,7 @@ ConfigTrace reads the `application.yml`, `application.yaml` and `application.pro
 | payment.timeout | 5000 | 5000 *(inherited)* | 5000 *(inherited)* | 30000 *(override)* |
 | payment.api-url | *absent* | dev-api *(profile-only)* | *absent* | prod-api *(profile-only)* |
 
-Planned for v0.1.0:
+Features:
 
 - **Origin of every value:** Inherited, Override, Profile-only, Absent or Unsupported, shown separately from the row's comparison status (Same, Different, Absent or Unknown).
 - **Spring relaxed binding:** `apiUrl`, `api-url` and `api_url` are treated as the same property.
@@ -64,6 +64,34 @@ All examples use the synthetic projects in [`examples/`](examples/).
 - **Offline.** No network access, no telemetry, and it never runs your application.
 - **Static analysis of local files.** It shows what your local configuration files declare, not the full runtime environment. It does not evaluate environment variables, Config Server, secret managers or placeholders.
 
+## Limitations
+
+ConfigTrace shows what your local configuration files declare. It is not a Spring Boot runtime, so its results can differ from what your running application sees. Whenever it meets something it can't analyse, it says so in the diagnostics list and marks the value as Unsupported or the row as Unknown, instead of guessing.
+
+**Files it reads**
+
+- `application.yml`, `application.yaml` and `application.properties`, and their `application-{profile}.*` variants, directly inside one configuration folder (by default `src/main/resources`). Subfolders, `config/` folders, `bootstrap.*` files and test resources are not read.
+- One folder at a time; multi-module projects are analysed one module at a time.
+- Files over 2 MB are reported and skipped.
+
+**Not supported yet** (reported as a diagnostic)
+
+- Multi-document files (`---` in YAML, `#---` in properties).
+- YAML lists, anchors and aliases, merge keys (`<<`) and custom tags.
+- `spring.config.import`, `spring.config.location`, `spring.config.additional-location` and `spring.config.activate.on-profile`.
+- `spring.profiles.active`, `spring.profiles.include` and `spring.profiles.group`: each profile is compared on its own, on top of the base files.
+
+**Never evaluated**
+
+- Environment variables, system properties and command-line arguments.
+- Placeholders such as `${DB_PASSWORD}`, which are shown as written.
+- Config Server, Vault and other secret managers, and defaults in `@ConfigurationProperties` classes or `@Value` annotations.
+
+**Comparison**
+
+- Values are compared as written, after removing YAML quoting, so `5000` and `5_000` count as different.
+- Secrets are detected by key name (for example `password`, `secret`, `token`, `api-key`), not by value. A secret under an unusual key name is not masked.
+
 ## Roadmap
 
 | Version | Focus |
@@ -73,7 +101,7 @@ All examples use the synthetic projects in [`examples/`](examples/).
 | v0.2.0 | Standalone CLI (Markdown and JSON output for pull requests and CI) and report export |
 | v0.3.0 | Automatic refresh, profile groups, local config imports, multi-module analysis |
 
-Full detail is in [docs/product-requirements.md](docs/product-requirements.md). The market context is in [docs/competitor-analysis.md](docs/competitor-analysis.md).
+Full detail is in [docs/product-requirements.md](docs/product-requirements.md).
 
 ## Building
 
@@ -96,6 +124,10 @@ Requires JDK 21. The Gradle wrapper downloads everything else, including the Int
 To try the plugin in your own IntelliJ IDEA (2025.3 or newer), build the ZIP, then go to **Settings → Plugins → ⚙ → Install Plugin from Disk…** and restart. With no Spring Boot project to hand, run `./gradlew :intellij-plugin:runIdeExample`, which opens [`examples/payments-service`](examples/) in a sandbox IDE (add `-Pexample=broken-service` for the diagnostics example).
 
 Releases are built, signed and published to the JetBrains Marketplace by GitHub Actions. See [docs/releasing.md](docs/releasing.md).
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

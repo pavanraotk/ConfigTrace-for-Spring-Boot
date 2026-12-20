@@ -13,7 +13,7 @@
 | Product category | Developer productivity |
 | Distribution | JetBrains Marketplace |
 | Repository | ConfigTrace-for-Spring-Boot |
-| Business model | Free and open-source initially |
+| Business model | Free and open-source |
 | Proposed licence | Apache 2.0 |
 
 ## 1. Executive summary
@@ -71,7 +71,7 @@ Long-term, ConfigTrace should provide reusable configuration analysis capabiliti
 
 ### Positioning
 
-Several Marketplace plugins already offer a cross-profile property table (see `docs/competitor-analysis.md`). A comparison grid alone is therefore not a differentiator. ConfigTrace shall compete on:
+Several Marketplace plugins already offer a cross-profile property table. A comparison grid alone is therefore not a differentiator. ConfigTrace shall compete on:
 
 1. **Trustworthy results.** Origin (Inherited / Override / Profile-only) is kept separate from comparison status, Absent is neutral rather than an error, and incomplete or unsupported analysis is always disclosed.
 2. **Read-only by design.** ConfigTrace never modifies configuration files, in any release. This makes it easier to adopt in cautious or regulated teams.
@@ -698,62 +698,7 @@ The MVP is considered ready for public release when:
 
 Marketplace approval is an external dependency and is not part of the internal engineering completion criteria.
 
-## 15. Success metrics
-
-### Initial release objectives
-
-- Publish the first GitHub release.
-- Submit the plugin to JetBrains Marketplace.
-- Achieve successful marketplace publication.
-- Obtain feedback from developers outside the project.
-- Establish a maintainable codebase and reusable analysis engine.
-
-### First 90 days after publication
-
-Suggested aspirational targets:
-
-| Metric | Target |
-|---|---:|
-| Marketplace downloads | 100 |
-| GitHub stars | 10 |
-| Independent user feedback | 5 |
-| Actionable improvement suggestions | 3 |
-| Recurring income | Not required |
-
-These targets are validation goals rather than revenue or adoption forecasts.
-
-Public marketplace and GitHub statistics shall be used instead of introducing in-product telemetry.
-
-## 16. Monetisation strategy
-
-### Phase 1: Free and open-source
-
-The initial product shall be released without payment requirements.
-
-Objectives:
-
-- Validate the problem.
-- Attract early users.
-- Collect feedback.
-- Build a publicly demonstrable engineering portfolio.
-- Learn the JetBrains publishing lifecycle.
-
-### Phase 2: Potential commercial extensions
-
-Subject to demand, explore paid functionality such as:
-
-- Multi-module configuration analysis.
-- Configuration policy enforcement.
-- Git-based configuration change reports.
-- Deployment manifest comparisons.
-- Organisation-wide configuration standards.
-- CI/CD integration.
-
-No paid functionality is required for MVP.
-
-Any future commercial model must respect the licence of previously published open-source versions.
-
-## 17. Product roadmap
+## 15. Product roadmap
 
 ### v0.1.0 — Configuration comparison
 
@@ -805,22 +750,21 @@ Any future commercial model must respect the licence of previously published ope
 
 Future roadmap items are proposals and shall be prioritised using actual user feedback.
 
-## 18. Risks and mitigation
+## 16. Risks and mitigation
 
 | Risk | Mitigation |
 |---|---|
 | Spring configuration semantics become too complex | Explicitly restrict MVP scope and disclose limitations |
 | False missing-property warnings | Use neutral absent status rather than error classification |
-| Existing plugins provide overlapping functionality (confirmed: see `docs/competitor-analysis.md`) | Compete on trustworthy results, read-only design, secure defaults and the CLI rather than on the grid itself. Hands-on evaluation of Drift Inspector and Profile Editor before substantial implementation |
+| Existing plugins provide overlapping functionality | Compete on trustworthy results, read-only design, secure defaults and the CLI rather than on the grid itself |
 | Scope drifts towards competitors' feature sets | Keep `.env`/Compose analysis, metadata linting and inline editing out of scope |
 | Sensitive information is exposed | Default masking, safe logging and no external transmission |
 | IntelliJ SDK changes | Isolate platform integration from the core engine |
 | Limited adoption | Release free, gather feedback and improve marketplace positioning |
 | AI agents reduce IDE usage | Reuse the analysis engine through CLI and future integrations |
 | Development scope becomes excessive | Enforce P0 requirements and defer roadmap features |
-| Employer intellectual property concerns | Develop independently using original code and synthetic examples |
 
-## 19. Product assumptions and open decisions
+## 17. Product assumptions and open decisions
 
 The following decisions require confirmation during technical design:
 
@@ -832,12 +776,12 @@ The following decisions require confirmation during technical design:
 6. Exact sensitive key detection rules.
 7. ~~Confirmation that "ConfigTrace" is available on the Marketplace, GitHub and as a domain, and does not conflict with existing trademarks.~~ **Decided (2026-12-20):** keep the name. No Marketplace plugin uses it; unrelated small GitHub projects do, and `configtrace.com` is registered by someone else. Because no domain is owned, the plugin ID and Java packages use `io.github.pavanraotk.configtrace`.
 8. Final open-source licence selection.
-9. Validation of the positioning in section 3 through hands-on evaluation of competing plugins (see `docs/competitor-analysis.md`, section 6.4).
+9. Validation of the positioning in section 3 through hands-on evaluation of overlapping plugins.
 10. Whether the CLI (planned for v0.2.0) should ship earlier, alongside v0.1.x.
 
 The product name is **ConfigTrace for Spring Boot** (27 characters, within the Marketplace's 30-character limit), shortened to **ConfigTrace** in the UI. The brand deliberately does not start with "Spring", to respect third-party trademark guidance in the JetBrains Marketplace approval guidelines. "for Spring Boot" is a description of what it works with. The earlier working title, "Spring Config Lens", was dropped because it was too close to the competing YamlLens and Spring Config Table products.
 
-## 20. Official references
+## 18. Official references
 
 - Spring Boot externalised configuration: https://docs.spring.io/spring-boot/reference/features/external-config.html
 - IntelliJ Platform SDK: https://plugins.jetbrains.com/docs/intellij/welcome.html
@@ -845,186 +789,3 @@ The product name is **ConfigTrace for Spring Boot** (27 characters, within the M
 - Plugin compatibility verification: https://plugins.jetbrains.com/docs/intellij/verifying-plugin-compatibility.html
 - Plugin publishing: https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html
 
-## 21. Definition of product success
-
-ConfigTrace succeeds when a developer can open a Spring Boot project, select configuration profiles and immediately understand supported local configuration differences without manually comparing individual files.
-
-Commercial success is desirable but is not a prerequisite for the product to be considered successful.
-
-The initial objective is to deliver a useful, trustworthy, independently owned and publicly available developer tool.
-
-## 22. Product enhancement and lifecycle strategy
-
-### 22.1 Objective
-
-ConfigTrace shall follow an evidence-driven enhancement strategy.
-
-Product enhancements shall be prioritised based on demonstrated user needs, adoption, technical reliability and strategic value rather than a predetermined feature roadmap.
-
-The objective is to balance improving existing products with developing new products within the broader developer tools portfolio.
-
-### 22.2 When to consider enhancements
-
-| Trigger | Threshold | Recommended action |
-|---|---|---|
-| Critical security vulnerability | Any confirmed vulnerability | Prioritise immediate remediation |
-| Functional defect | Any reproducible defect | Assess severity and schedule a fix |
-| IDE compatibility issue | Supported IntelliJ version becomes incompatible | Prioritise compatibility update |
-| Repeated feature request | At least 3 independent users requesting similar functionality | Evaluate for enhancement |
-| Significant adoption | 100 marketplace downloads | Conduct initial product review |
-| Growing adoption | 500 marketplace downloads | Evaluate broader functionality |
-| Strong adoption | 1,000 marketplace downloads | Evaluate additional integrations and commercial potential |
-| Competitive gap | A verified underserved capability | Assess differentiation opportunity |
-| Personal usage | A recurring limitation discovered during independent use | Consider enhancement if broadly applicable |
-| Commercial interest | At least 3 independent potential paying customers requesting advanced functionality | Evaluate paid features |
-| Platform evolution | Significant changes to Spring Boot or IntelliJ APIs | Review product relevance and compatibility |
-
-These thresholds are initial decision-making guidelines, not mandatory release commitments. Download counts alone shall not be considered evidence of active usage or commercial demand.
-
-### 22.3 Product review schedule
-
-The product shall undergo structured reviews after publication.
-
-| Review | Focus |
-|---|---|
-| First 7 days | Installation issues, marketplace feedback and critical defects |
-| First 30 days | Adoption, usability and initial feature requests |
-| First 60 days | Recurring feedback and enhancement opportunities |
-| First 90 days | Product viability and future investment decision |
-| Quarterly thereafter | Maintenance, compatibility, adoption and strategic relevance |
-
-Product progress and enhancement opportunities may also be discussed during the weekly Sunday Product Lab.
-
-### 22.4 Enhancement prioritisation framework
-
-Each proposed enhancement shall be scored against the following criteria.
-
-| Criterion | Weight |
-|---|---:|
-| Demonstrated user demand | 30% |
-| Value delivered to users | 25% |
-| Implementation simplicity | 15% |
-| Low ongoing maintenance | 15% |
-| Competitive differentiation | 10% |
-| Commercial potential | 5% |
-
-Each criterion shall receive a score between 1 and 5.
-
-The weighted score shall guide prioritisation:
-
-- 80–100%: Strong candidate for implementation.
-- 60–79%: Add to the prioritised product backlog.
-- 40–59%: Requires further validation.
-- Below 40%: Defer or reject.
-
-Security fixes, critical defects and essential compatibility updates shall bypass this scoring framework.
-
-### 22.5 Enhancement principles
-
-Every enhancement should:
-
-- Solve an identifiable user problem.
-- Maintain or improve product reliability.
-- Avoid unnecessary infrastructure.
-- Preserve local processing and user privacy.
-- Maintain backward compatibility where practical.
-- Include appropriate automated tests.
-- Be independently releasable where possible.
-- Avoid introducing disproportionate maintenance costs.
-- Respect the original product scope and architectural principles.
-
-Features shall not be implemented solely because they are technically interesting.
-
-### 22.6 Product lifecycle stages
-
-**Stage 1 — MVP development**
-
-Implement the minimum useful product and prepare it for public release.
-
-**Stage 2 — Published and observing**
-
-Collect marketplace statistics, GitHub issues, reviews and user feedback.
-
-Avoid speculative feature expansion during the initial observation period.
-
-**Stage 3 — Active enhancement**
-
-Implement validated improvements when sufficient evidence demonstrates additional user value.
-
-**Stage 4 — Maintenance mode**
-
-Maintain security, compatibility and essential functionality while directing most development effort towards new products.
-
-**Stage 5 — Growth and commercialisation**
-
-Evaluate premium features, additional distribution channels and commercial opportunities when supported by actual demand.
-
-**Stage 6 — Archived or discontinued**
-
-Consider discontinuation when the product becomes obsolete, cannot be maintained economically or is superseded by a substantially better solution.
-
-Discontinuation shall be communicated through the repository and marketplace listing where practical.
-
-### 22.7 Low-adoption strategy
-
-If the product receives limited adoption within 90 days:
-
-1. Review marketplace discoverability.
-2. Improve the product description, screenshots and documentation.
-3. Reassess the original problem hypothesis.
-4. Review competing products.
-5. Identify whether installation or usability issues are affecting adoption.
-6. Avoid substantial feature development without supporting evidence.
-7. Consider transitioning to maintenance mode.
-
-Low adoption shall not automatically be classified as product failure.
-
-A published, well-engineered open-source product continues to provide professional portfolio value even when it does not generate revenue.
-
-### 22.8 Portfolio resource allocation
-
-ConfigTrace shall not prevent the development of additional independent products.
-
-The proposed default allocation of available development time after publication is:
-
-- 70%: New product development.
-- 20%: Validated enhancements to existing products.
-- 10%: Maintenance, compatibility and security.
-
-The allocation may change based on adoption, user demand, revenue and maintenance obligations.
-
-### 22.9 Commercialisation criteria
-
-Paid functionality may be considered when:
-
-- Users demonstrate a recurring need for advanced capabilities.
-- The proposed functionality delivers measurable additional value.
-- Existing free functionality remains useful.
-- Licensing and payment costs are justified.
-- Customer support requirements remain manageable.
-- The commercial model complies with existing open-source licensing obligations.
-
-Commercialisation shall not be mandatory based solely on download counts.
-
-### 22.10 Product decision record
-
-Each significant enhancement decision shall be documented with:
-
-- Decision date.
-- Proposed enhancement.
-- Source of demand.
-- Supporting evidence.
-- Estimated implementation effort.
-- Estimated maintenance impact.
-- Prioritisation score.
-- Decision: implement, defer or reject.
-- Rationale.
-- Target release, if applicable.
-
-Enhancement decisions should be recorded in GitHub Issues or the product documentation.
-
-### 22.11 Definition of sustainable product development
-
-A product shall be considered sustainable when it delivers useful functionality, requires manageable maintenance and allows continued investment in additional products.
-
-The long-term objective is to maintain a portfolio of independently developed products, rather than indefinitely expanding a single application.

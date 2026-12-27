@@ -6,18 +6,24 @@ Screenshots and short GIFs for the main README and the JetBrains Marketplace lis
 
 | File | Shows | Example |
 |---|---|---|
-| `matrix.png` | The matrix: inherited, override, profile-only and absent values, with masked secrets | `payments-service` |
-| `diagnostics.png` | Unsupported cells, Unknown status and the diagnostics list (the empty space between table and list is cropped out) | `broken-service` |
-| `masked-secrets.png` | The same rows masked by default, then revealed on request | `payments-service`, search `datasource` |
+| `matrix.png` | The IDE with `application-dev.yml` open and ConfigTrace below: every row and profile, with inherited, override, profile-only and absent values and a masked secret | `payments-service` |
+| `inherited-vs-override.png` | `payment.timeout` selected after a double-click on its prod cell: the editor has jumped to the override in `application-prod.properties` | `payments-service` |
+| `masked-secrets.png` | Composite of two crops of the tool window (Property to prod columns): the password row masked by default, then revealed on request | `payments-service`, search `datasource` |
+| `diagnostics.png` | The IDE with the invalid `application-dev.yml` open: Unsupported cells, Unknown status and the diagnostics list | `broken-service` |
 | `demo.gif` | *To do (by hand, after US-010):* 10–20 s showing open, search, filter Different, double-click to jump to source | `payments-service` |
 
 The copied-Markdown example in the main README is text taken from the engine's output, not an image.
 
 ### Retaking them
 
-1. Run `./gradlew :intellij-plugin:runIdeExample` (add `-Pexample=broken-service` for diagnostics).
-2. Hide the Project tool window, open ConfigTrace and choose **Window → Active Tool Window → Maximize Tool Window**.
-3. Capture the window (on macOS, `screencapture -l <window-id> -o`) and crop to the ConfigTrace tool window, keeping the IDE's own title bar and project tree out of the image.
+Marketplace previews are close to 16:10, so capture the whole IDE window, not a strip of the tool window.
+
+1. Run `./gradlew :intellij-plugin:runIdeExample` (add `-Pexample=broken-service` for diagnostics). The window opens at about 1400×950 points.
+2. Hide the Project tool window, open the file named above in the editor, and open ConfigTrace docked at the bottom. Drag the divider so the editor shows the whole file and the table shows every row.
+3. Capture the window without its shadow (on macOS, `screencapture -o -l <window-id>`), then crop off the window's title bar (the top 84 pixels on a Retina display) so the IDE's own toolbar is not shown.
+4. Move the mouse pointer out of the window first, and click away from the search field so no text cursor shows.
+
+The listing order on the Marketplace is matrix, inherited-vs-override, masked-secrets, diagnostics.
 
 ## Guidelines
 

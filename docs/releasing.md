@@ -25,27 +25,29 @@ The plugin ID in `plugin.xml` is `io.github.pavanraotk.configtrace`. It is based
 
 ### 2. Create a signing certificate
 
-Marketplace plugins should be signed, and every version should be signed with the same key. Create a private key and a self-signed certificate on your own machine. Keep both out of the repository.
+Marketplace plugins should be signed, and every version should be signed with the same key. Create a private key and a self-signed certificate on your own machine, in a folder git ignores. `private/` is listed in `.gitignore`, and `*.pem`, `*.crt` and `*.key` are ignored everywhere as a second safeguard:
 
 ```sh
+mkdir -p private/signing && cd private/signing
 openssl genpkey -aes-256-cbc -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:4096
 openssl req -key private.pem -new -x509 -days 3650 -out chain.crt
+cd ../..
 ```
 
-The first command asks for a password: that is `PRIVATE_KEY_PASSWORD`. Store the key, the certificate and the password in your password manager. Losing them means later versions are signed with a different key.
+The `genpkey` command asks for a password: that is `PRIVATE_KEY_PASSWORD`. Store it in a password manager (on macOS, the built-in Passwords app works). Keep a backup copy of `private.pem` and `chain.crt` outside the repository, for example in cloud storage or on a USB stick: the key is encrypted with the password, so keep the two apart. A git-ignored folder is the only local copy, and `git clean -fdx` deletes it. Losing the key means later versions are signed with a different key.
 
 ### 3. Build and sign the first version
 
-In the folder that holds the key and certificate (the quotes keep the password out of shell expansion; type your own):
+From the repository root (the quotes keep the password out of shell expansion; type your own):
 
 ```sh
-export CERTIFICATE_CHAIN="$(cat chain.crt)"
-export PRIVATE_KEY="$(cat private.pem)"
+export CERTIFICATE_CHAIN="$(cat private/signing/chain.crt)"
+export PRIVATE_KEY="$(cat private/signing/private.pem)"
 export PRIVATE_KEY_PASSWORD='your key password'
 ./gradlew :intellij-plugin:signPlugin -Pversion=0.1.0
 ```
 
-The signed ZIP is `intellij-plugin/build/distributions/ConfigTrace-0.1.0-signed.zip`. Install it once in your own IntelliJ (**Settings → Plugins → ⚙ → Install Plugin from Disk…**) as a last check.
+The signed ZIP is `intellij-plugin/build/distributions/ConfigTrace-0.1.0-signed.zip`. Install it once in your own IntelliJ IDEA 2025.3 or newer (**Settings → Plugins → ⚙ → Install Plugin from Disk…**) as a last check.
 
 ### 4. Upload it by hand
 

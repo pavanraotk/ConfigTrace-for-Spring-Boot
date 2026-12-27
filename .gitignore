@@ -34,3 +34,8 @@ replay_pid*
 
 # Private product notes (never published)
 /private/
+
+# Plugin signing key and certificate (never committed; see docs/releasing.md)
+*.pem
+*.crt
+*.key

@@ -1,10 +1,12 @@
 # ConfigTrace for Spring Boot
 
+[![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/37833?label=JetBrains%20Marketplace)](https://plugins.jetbrains.com/plugin/37833-configtrace-for-spring-boot)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/37833)](https://plugins.jetbrains.com/plugin/37833-configtrace-for-spring-boot)
 [![Build](https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot/actions/workflows/build.yml/badge.svg)](https://github.com/pavanraotk/ConfigTrace-for-Spring-Boot/actions/workflows/build.yml)
 
 An IntelliJ IDEA plugin that gives you a trustworthy, read-only view of your Spring Boot configuration: see where every value comes from across every profile, and know exactly what could not be analysed.
 
-> **Status:** version 0.1.0 is being prepared for the JetBrains Marketplace and is not published yet. Until then, you can [build it and install it from disk](#building).
+> **Install:** in IntelliJ IDEA 2025.3 or newer, go to **Settings → Plugins → Marketplace**, search for **ConfigTrace**, and click **Install**. Or get it from the [JetBrains Marketplace page](https://plugins.jetbrains.com/plugin/37833-configtrace-for-spring-boot). Then open **View → Tool Windows → ConfigTrace**.
 
 ![ConfigTrace comparison matrix for a payments service with dev, prod and uat profiles](docs/images/matrix.png)
 

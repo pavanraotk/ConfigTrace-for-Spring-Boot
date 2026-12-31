@@ -7,7 +7,7 @@ Two GitHub Actions workflows handle builds and releases:
 | `.github/workflows/build.yml` | Every push to `main` and every pull request | Tests, builds the plugin ZIP (downloadable from the run), runs the Plugin Verifier |
 | `.github/workflows/release.yml` | A GitHub Release being published | Tests, verifies, signs and uploads to the JetBrains Marketplace, then attaches the signed ZIP to the release |
 
-The version comes from the release tag. `gradle.properties` keeps a `-SNAPSHOT` of the next version (now `0.1.1-SNAPSHOT`) for local builds.
+The version comes from the release tag. `gradle.properties` keeps a `-SNAPSHOT` of the next version (now `0.1.2-SNAPSHOT`) for local builds.
 
 | Tag | Plugin version | Marketplace channel |
 |---|---|---|

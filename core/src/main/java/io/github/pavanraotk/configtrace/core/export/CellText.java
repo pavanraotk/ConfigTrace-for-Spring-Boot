@@ -34,11 +34,12 @@ public final class CellText {
         };
     }
 
-    /** Returns the value followed by its origin for profile cells, for example {@code 8080 (inherited)}. */
+    /** Returns the value followed by its origin for profile cells, for example {@code 8080 (inherited)}.
+     * Independently compared files have no inheritance, so their values get no suffix. */
     public static String valueWithOrigin(ComparisonRow row, ComparisonCell cell, boolean reveal) {
         String value = value(row, cell, reveal);
         Origin origin = cell.origin();
-        return origin.hasComparableValue() && origin != Origin.BASE ? value + " (" + origin.label() + ")" : value;
+        return origin.hasComparableValue() && origin != Origin.BASE && origin != Origin.DECLARED ? value + " (" + origin.label() + ")" : value;
     }
 
     public static String statuses(ComparisonRow row) {

@@ -12,6 +12,17 @@ An IntelliJ IDEA plugin that gives you a trustworthy, read-only view of your Spr
 
 ## What it does
 
+ConfigTrace has two modes. Choose one with **Compare** at the top of the tool window:
+
+| Mode | Compares | Relationship between columns |
+|---|---|---|
+| **Profiles in a folder (automatic)**, the default | The `application*` files found in one configuration folder | Each profile inherits from Base |
+| **Selected files (manual)** | Any `.yml`, `.yaml` or `.properties` files you pick, from any folder or module | None: every file stands alone |
+
+Both modes analyse **files only**. Runtime overrides from environment variables, system properties, command-line arguments and external configuration sources are not evaluated, and a notice above the matrix says so.
+
+### Automatic: profiles in a folder
+
 ConfigTrace reads the `application.yml`, `application.yaml` and `application.properties` files in a configuration folder, plus their `application-{profile}.*` variants. It builds a snapshot for each profile on top of the base configuration and shows them all in one comparison matrix:
 
 | Property | Base | dev | uat | prod |
@@ -20,9 +31,38 @@ ConfigTrace reads the `application.yml`, `application.yaml` and `application.pro
 | payment.timeout | 5000 | 5000 *(inherited)* | 5000 *(inherited)* | 30000 *(override)* |
 | payment.api-url | *absent* | dev-api *(profile-only)* | *absent* | prod-api *(profile-only)* |
 
-Features:
+### Manual: selected files
 
-- **Origin of every value:** Inherited, Override, Profile-only, Absent or Unsupported, shown separately from the row's comparison status (Same, Different, Absent or Unknown).
+Use this when files share a name but serve different purposes, such as the main, unit test and component test `application.yml` of one service:
+
+| Property | Main | Unit Test | Component Test | Status |
+|---|---|---|---|---|
+| logging.level.root | INFO | DEBUG | DEBUG | Different |
+| payment.timeout | 5000 | 1000 | *absent* | Different, Absent |
+| server.port | 8080 | 0 | 9090 | Different |
+
+![Main, Unit Test and Component Test application.yml files compared side by side, below the file-based configuration notice](docs/images/manual-comparison.png)
+
+1. Set **Compare** to **Selected files (manual)** and click **Select files…**.
+2. Click **+** to add files; repeat for other folders. File names don't have to follow Spring's naming. The same physical file can be added only once.
+3. Rename columns by double-clicking **Column name**, and reorder them with the arrows. Names must be unique and not blank.
+4. Click **Compare**. Use **Refresh** later to re-read the files, including unsaved edits.
+
+![The Select Configuration Files dialog, with three application.yml files and their editable column names](docs/images/select-files.png)
+
+How to read the result:
+
+- Each cell shows what that file itself declares. **Nothing is inherited or overridden between files**, even if one is called `application.yml` and another `application-dev.yml`, so the Inherited filter is turned off.
+- **Absent** means the file does not declare the property. It is not an error, and says nothing about the value at runtime.
+- A missing, unreadable or invalid file keeps its column, shows **Unsupported** and is listed in the diagnostics. It is never treated as empty.
+- Column names are labels only. Naming a column `prod` does not activate a profile.
+- Hover over a column header for the file's full path.
+
+The mode, files, column names and order are remembered per project in your local workspace settings (`.idea/workspace.xml`), as paths and names only, never configuration values.
+
+### Features
+
+- **Origin of every value** (automatic mode): Inherited, Override, Profile-only, Absent or Unsupported, shown separately from the row's comparison status (Same, Different, Absent or Unknown).
 - **Spring relaxed binding:** `apiUrl`, `api-url` and `api_url` are treated as the same property.
 - **Go to source:** jump from any cell to the line that declares the value.
 - **Choose profiles:** compare all profiles or just the ones you pick; your choice survives a refresh.
@@ -72,8 +112,9 @@ ConfigTrace shows what your local configuration files declare. It is not a Sprin
 
 **Files it reads**
 
-- `application.yml`, `application.yaml` and `application.properties`, and their `application-{profile}.*` variants, directly inside one configuration folder (by default `src/main/resources`). Subfolders, `config/` folders, `bootstrap.*` files and test resources are not read.
-- One folder at a time; multi-module projects are analysed one module at a time.
+- Automatic mode: `application.yml`, `application.yaml` and `application.properties`, and their `application-{profile}.*` variants, directly inside one configuration folder (by default `src/main/resources`). Subfolders, `config/` folders, `bootstrap.*` files and test resources are not read.
+- Automatic mode reads one folder at a time. To compare files from several modules or source sets, use manual mode.
+- Manual mode: the local `.yml`, `.yaml` and `.properties` files you select. It shows what each file declares, not how Spring Boot would combine them.
 - Files over 2 MB are reported and skipped.
 
 **Not supported yet** (reported as a diagnostic)
@@ -99,6 +140,7 @@ ConfigTrace shows what your local configuration files declare. It is not a Sprin
 | Version | Focus |
 |---|---|
 | v0.1.0 | Configuration comparison matrix in IntelliJ |
+| v0.1.1 | Manual comparison of selected files, custom column names, configuration scope notice |
 | v0.1.x | Multi-document YAML support |
 | v0.2.0 | Standalone CLI (Markdown and JSON output for pull requests and CI) and report export |
 | v0.3.0 | Automatic refresh, profile groups, local config imports, multi-module analysis |
@@ -123,7 +165,7 @@ Requires JDK 21. The Gradle wrapper downloads everything else, including the Int
 ./gradlew :intellij-plugin:verifyPlugin  # run the IntelliJ Plugin Verifier
 ```
 
-To try the plugin in your own IntelliJ IDEA (2025.3 or newer), build the ZIP, then go to **Settings → Plugins → ⚙ → Install Plugin from Disk…** and restart. With no Spring Boot project to hand, run `./gradlew :intellij-plugin:runIdeExample`, which opens [`examples/payments-service`](examples/) in a sandbox IDE (add `-Pexample=broken-service` for the diagnostics example).
+To try the plugin in your own IntelliJ IDEA (2025.3 or newer), build the ZIP, then go to **Settings → Plugins → ⚙ → Install Plugin from Disk…** and restart. With no Spring Boot project to hand, run `./gradlew :intellij-plugin:runIdeExample`, which opens [`examples/payments-service`](examples/) in a sandbox IDE (add `-Pexample=broken-service` for the diagnostics example, or `-Pexample=multi-module-service` for manual comparison).
 
 Releases are built, signed and published to the JetBrains Marketplace by GitHub Actions. See [docs/releasing.md](docs/releasing.md).
 

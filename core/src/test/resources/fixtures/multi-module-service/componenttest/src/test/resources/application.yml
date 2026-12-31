@@ -1,0 +1,15 @@
+server:
+  port: 9090
+spring:
+  application:
+    name: checkout-service
+  datasource:
+    url: jdbc:postgresql://localhost:15432/checkout
+    password: component-test-password
+logging:
+  level:
+    root: DEBUG
+payment:
+  api_url: http://localhost:9999
+wiremock:
+  port: 9999

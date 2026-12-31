@@ -1,5 +1,6 @@
 package io.github.pavanraotk.configtrace.core.model;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
@@ -21,6 +22,8 @@ import java.util.regex.Pattern;
  */
 public record ConfigurationFile(
         String path, String fileName, String extension, String profile, ConfigFormat format, String content) {
+
+    public static final List<String> SUPPORTED_EXTENSIONS = List.of("yml", "yaml", "properties");
 
     private static final Pattern FILE_NAME =
             Pattern.compile("application(?:-([^/\\\\]+))?\\.(yml|yaml|properties)");
@@ -49,8 +52,30 @@ public record ConfigurationFile(
             return Optional.empty();
         }
         String extension = matcher.group(2).toLowerCase(Locale.ROOT);
-        ConfigFormat format = extension.equals("properties") ? ConfigFormat.PROPERTIES : ConfigFormat.YAML;
-        return Optional.of(new ConfigurationFile(path, fileName, extension, matcher.group(1), format, content));
+        return Optional.of(new ConfigurationFile(
+                path, fileName, extension, matcher.group(1), formatOf(extension), content));
+    }
+
+    /**
+     * Creates a configuration file for independent comparison (CT-102). Any file name is accepted, as
+     * long as the extension is supported, and no profile is derived from it. Otherwise returns empty.
+     */
+    public static Optional<ConfigurationFile> independent(String path, String content) {
+        String fileName = fileNameOf(path);
+        String extension = fileName.substring(fileName.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
+        if (!isSupportedExtension(extension) || fileName.indexOf('.') < 0) {
+            return Optional.empty();
+        }
+        return Optional.of(new ConfigurationFile(path, fileName, extension, null, formatOf(extension), content));
+    }
+
+    /** Returns true for {@code yml}, {@code yaml} and {@code properties}, ignoring case. */
+    public static boolean isSupportedExtension(String extension) {
+        return extension != null && SUPPORTED_EXTENSIONS.contains(extension.toLowerCase(Locale.ROOT));
+    }
+
+    private static ConfigFormat formatOf(String extension) {
+        return extension.equals("properties") ? ConfigFormat.PROPERTIES : ConfigFormat.YAML;
     }
 
     /** Returns true if the file name follows a supported Spring Boot naming convention. */

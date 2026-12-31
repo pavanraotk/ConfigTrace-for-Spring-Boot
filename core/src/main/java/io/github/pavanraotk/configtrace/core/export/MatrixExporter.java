@@ -1,8 +1,10 @@
 package io.github.pavanraotk.configtrace.core.export;
 
+import io.github.pavanraotk.configtrace.core.model.ComparisonResult;
 import io.github.pavanraotk.configtrace.core.model.ComparisonRow;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Renders matrix rows as Markdown or tab-separated text for the clipboard (FR-013).
@@ -24,14 +26,39 @@ public final class MatrixExporter {
      * @param rows              rows to include, already filtered
      */
     public static String export(Format format, String configurationRoot, List<String> profiles, List<ComparisonRow> rows) {
+        String note = "ConfigTrace: " + configurationRoot + " (values reflect supported local configuration files only)";
+        return export(format, note, true, profiles, rows);
+    }
+
+    /**
+     * Exports rows of either kind of comparison. Independent file comparisons have no Base column, and
+     * their header line says which file each column label stands for.
+     *
+     * @param rows rows of {@code result} to include, already filtered
+     */
+    public static String export(Format format, ComparisonResult result, List<ComparisonRow> rows) {
+        if (result.hasBase()) {
+            return export(format, result.configurationRoot(), result.selectedProfiles(), rows);
+        }
+        String files = result.fileColumns().stream()
+                .map(column -> column.label() + " = " + column.displayPath())
+                .collect(Collectors.joining("; "));
+        String note = "ConfigTrace: independent file comparison (values as declared in each file; no inheritance or"
+                + " runtime overrides applied). " + files;
+        return export(format, note.replaceAll("[\\t\\r\\n]", " "), false, result.columns(), rows);
+    }
+
+    private static String export(
+            Format format, String note, boolean hasBase, List<String> columns, List<ComparisonRow> rows) {
         List<String> header = new ArrayList<>();
         header.add("Property");
-        header.add("Base");
-        header.addAll(profiles);
+        if (hasBase) {
+            header.add("Base");
+        }
+        header.addAll(columns);
         header.add("Status");
 
         StringBuilder out = new StringBuilder();
-        String note = "ConfigTrace: " + configurationRoot + " (values reflect supported local configuration files only)";
         if (format == Format.MARKDOWN) {
             out.append(note).append("\n\n");
             appendMarkdownRow(out, header);
@@ -44,9 +71,11 @@ public final class MatrixExporter {
         for (ComparisonRow row : rows) {
             List<String> cells = new ArrayList<>();
             cells.add(row.key());
-            cells.add(CellText.value(row, row.base(), false));
-            for (String profile : profiles) {
-                cells.add(CellText.valueWithOrigin(row, row.cell(profile), false));
+            if (hasBase) {
+                cells.add(CellText.value(row, row.base(), false));
+            }
+            for (String column : columns) {
+                cells.add(CellText.valueWithOrigin(row, row.cell(column), false));
             }
             cells.add(CellText.statuses(row));
             if (format == Format.MARKDOWN) {

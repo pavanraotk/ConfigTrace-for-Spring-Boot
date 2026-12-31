@@ -1,0 +1,27 @@
+# Changelog
+
+The Marketplace release notes are in `<change-notes>` in `intellij-plugin/src/main/resources/META-INF/plugin.xml`.
+
+## 0.1.1 (unreleased)
+
+### Added
+
+- Manual comparison: select individual `.yml`, `.yaml` and `.properties` files from any folder or module, with any file name, and compare them independently, with no inheritance or overrides between them.
+- Editable, unique column names with suggested defaults, and column reordering. Names appear in the matrix, diagnostics and copied Markdown and TSV.
+- A notice above the matrix, in both modes, that runtime overrides are not evaluated.
+- The analysis mode, selected files, column names and order are remembered per project in the local workspace settings. Configuration values are never stored.
+- `examples/multi-module-service`, a synthetic example with main, unit test and component test configuration.
+
+### Changed
+
+- The profile and summary labels moved to their own row, below the new mode selector.
+
+### Fixed
+
+- A configuration value that starts with `<html>` is shown as plain text instead of being rendered.
+
+Automatic discovery and profile inheritance are unchanged and remain the default. Supported IDEs are unchanged (IntelliJ 2025.3 and newer).
+
+## 0.1.0 (2026-12-30)
+
+- First release: comparison matrix for Base and every profile, value origins, profile selection, search and filters, go to source, masked secrets, copy as Markdown or TSV, and diagnostics.

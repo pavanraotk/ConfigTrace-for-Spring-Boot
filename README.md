@@ -48,6 +48,8 @@ Use this when files share a name but serve different purposes, such as the main,
 3. Rename columns by double-clicking **Column name**, and reorder them with the arrows. Names must be unique and not blank.
 4. Click **Compare**. Use **Refresh** later to re-read the files, including unsaved edits.
 
+![The Select Configuration Files dialog, with three application.yml files and their editable column names](docs/images/select-files.png)
+
 How to read the result:
 
 - Each cell shows what that file itself declares. **Nothing is inherited or overridden between files**, even if one is called `application.yml` and another `application-dev.yml`, so the Inherited filter is turned off.

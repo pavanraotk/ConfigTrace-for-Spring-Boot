@@ -41,6 +41,8 @@ Use this when files share a name but serve different purposes, such as the main,
 | payment.timeout | 5000 | 1000 | *absent* | Different, Absent |
 | server.port | 8080 | 0 | 9090 | Different |
 
+![Main, Unit Test and Component Test application.yml files compared side by side, below the file-based configuration notice](docs/images/manual-comparison.png)
+
 1. Set **Compare** to **Selected files (manual)** and click **Select files…**.
 2. Click **+** to add files; repeat for other folders. File names don't have to follow Spring's naming. The same physical file can be added only once.
 3. Rename columns by double-clicking **Column name**, and reorder them with the arrows. Names must be unique and not blank.

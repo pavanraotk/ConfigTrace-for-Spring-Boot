@@ -10,6 +10,7 @@ Screenshots and short GIFs for the main README and the JetBrains Marketplace lis
 | `inherited-vs-override.png` | `payment.timeout` selected after a double-click on its prod cell: the editor has jumped to the override in `application-prod.properties` | `payments-service` |
 | `masked-secrets.png` | Composite of two crops of the tool window (Property to prod columns): the password row masked by default, then revealed on request | `payments-service`, search `datasource` |
 | `diagnostics.png` | The IDE with the invalid `application-dev.yml` open: Unsupported cells, Unknown status and the diagnostics list | `broken-service` |
+| `manual-comparison.png` | Manual mode: the main, unit test and component test `application.yml` side by side, with the notice that runtime overrides are not evaluated | `multi-module-service`, the three files named Main, Unit Test and Component Test |
 | `demo.gif` | *To do (by hand, after US-010):* 10–20 s showing open, search, filter Different, double-click to jump to source | `payments-service` |
 
 The copied-Markdown example in the main README is text taken from the engine's output, not an image.
@@ -23,7 +24,7 @@ Marketplace previews are close to 16:10, so capture the whole IDE window, not a 
 3. Capture the window without its shadow (on macOS, `screencapture -o -l <window-id>`), then crop off the window's title bar (the top 84 pixels on a Retina display) so the IDE's own toolbar is not shown.
 4. Move the mouse pointer out of the window first, and click away from the search field so no text cursor shows.
 
-The listing order on the Marketplace is matrix, inherited-vs-override, masked-secrets, diagnostics.
+The listing order on the Marketplace is matrix, manual-comparison, inherited-vs-override, masked-secrets, diagnostics.
 
 ## Guidelines
 

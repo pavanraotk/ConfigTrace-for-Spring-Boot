@@ -1,0 +1,14 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: checkout-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/checkout
+    password: local-only-password
+logging:
+  level:
+    root: INFO
+payment:
+  timeout: 5000
+  apiUrl: https://payments.example.com

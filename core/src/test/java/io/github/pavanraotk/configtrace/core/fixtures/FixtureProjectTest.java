@@ -7,12 +7,16 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.pavanraotk.configtrace.core.analysis.ConfigurationAnalyzer;
+import io.github.pavanraotk.configtrace.core.analysis.IndependentFileAnalyzer;
 import io.github.pavanraotk.configtrace.core.export.MatrixExporter;
 import io.github.pavanraotk.configtrace.core.model.ComparisonRequest;
 import io.github.pavanraotk.configtrace.core.model.ComparisonResult;
 import io.github.pavanraotk.configtrace.core.model.ComparisonRow;
 import io.github.pavanraotk.configtrace.core.model.ComparisonStatus;
+import io.github.pavanraotk.configtrace.core.model.ConfigurationFile;
 import io.github.pavanraotk.configtrace.core.model.Diagnostic;
+import io.github.pavanraotk.configtrace.core.model.FileColumn;
+import io.github.pavanraotk.configtrace.core.model.IndependentSource;
 import io.github.pavanraotk.configtrace.core.model.Origin;
 import java.util.List;
 import java.util.Set;
@@ -110,6 +114,25 @@ class FixtureProjectTest {
         assertEquals(Origin.UNSUPPORTED, port.cell("uat").origin());
         assertTrue(port.has(ComparisonStatus.UNKNOWN));
         assertEquals(Origin.UNSUPPORTED, row(result, "allowed.origins").base().origin());
+    }
+
+    @Test
+    void multiModuleServiceMatchesGolden() { // CT-102, CT-103, CT-104: identical file names, custom labels and order
+        ComparisonResult result = new IndependentFileAnalyzer().analyze(List.of(
+                independent("Main", "src/main/resources/application.yml"),
+                independent("Unit Test", "src/test/resources/application.yml"),
+                independent("Component Test", "componenttest/src/test/resources/application.yml"),
+                independent("Stub limits", "componenttest/src/test/resources/stub-limits.properties")), () -> false);
+
+        assertTrue(result.complete(), () -> "Unexpected diagnostics: " + result.diagnostics());
+        assertMatchesGolden("multi-module-service/expected-matrix.md",
+                MatrixExporter.export(MatrixExporter.Format.MARKDOWN, result, result.rows()));
+    }
+
+    private static IndependentSource independent(String label, String path) {
+        String fixturePath = "multi-module-service/" + path;
+        return IndependentSource.of(new FileColumn(label, fixturePath, path),
+                ConfigurationFile.independent(fixturePath, Fixtures.read(fixturePath)).orElseThrow());
     }
 
     @Test

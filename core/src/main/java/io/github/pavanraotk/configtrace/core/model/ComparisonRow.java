@@ -7,13 +7,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * A property across the base configuration and every selected profile.
+ * A property across every column: the base configuration and each selected profile, or, in an
+ * independent file comparison, each selected file.
  *
  * @param key          canonical key
  * @param originalKeys spellings as written in the source files, for tooltips
  * @param sensitive    true if the value should be masked (FR-009)
- * @param base         base configuration cell
- * @param profiles     cells by profile name, in selection order
+ * @param base         base configuration cell; always Absent in an independent file comparison, which has no base
+ * @param profiles     cells by profile name, or by file column label, in display order
  * @param statuses     comparison flags
  */
 public record ComparisonRow(

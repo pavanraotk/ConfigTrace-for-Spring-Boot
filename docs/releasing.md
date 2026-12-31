@@ -7,7 +7,7 @@ Two GitHub Actions workflows handle builds and releases:
 | `.github/workflows/build.yml` | Every push to `main` and every pull request | Tests, builds the plugin ZIP (downloadable from the run), runs the Plugin Verifier |
 | `.github/workflows/release.yml` | A GitHub Release being published | Tests, verifies, signs and uploads to the JetBrains Marketplace, then attaches the signed ZIP to the release |
 
-The version comes from the release tag. `gradle.properties` keeps `0.1.0-SNAPSHOT` for local builds.
+The version comes from the release tag. `gradle.properties` keeps a `-SNAPSHOT` of the next version (now `0.1.1-SNAPSHOT`) for local builds.
 
 | Tag | Plugin version | Marketplace channel |
 |---|---|---|
@@ -76,7 +76,7 @@ Draft a GitHub Release with tag `v0.1.0` on the commit you uploaded and publish 
 
 ## Each release
 
-1. Add a section for the new version at the top of `<change-notes>` in `intellij-plugin/src/main/resources/META-INF/plugin.xml`, commit and push. The Marketplace shows these notes on the plugin page and in the IDE's update dialog.
+1. Add a section for the new version at the top of `<change-notes>` in `intellij-plugin/src/main/resources/META-INF/plugin.xml`, commit and push. The Marketplace shows these notes on the plugin page and in the IDE's update dialog. Add the same version to `CHANGELOG.md`.
 2. Make sure the Build workflow is green on `main`.
 3. On GitHub, go to **Releases → Draft a new release**, create a tag such as `v0.1.1` on `main`, write the release notes, then choose **Publish release**.
 4. Watch the **Release** workflow. When it finishes, the version is uploaded to the Marketplace (pending JetBrains' review) and the signed ZIP is attached to the release.

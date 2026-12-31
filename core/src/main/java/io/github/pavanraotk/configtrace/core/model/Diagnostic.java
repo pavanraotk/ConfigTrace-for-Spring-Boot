@@ -23,6 +23,8 @@ public record Diagnostic(Severity severity, Code code, String message, String fi
         INVALID_SYNTAX,
         DUPLICATE_DECLARATION,
         UNREADABLE_FILE,
+        MISSING_FILE,
+        UNSUPPORTED_FILE_TYPE,
         EMPTY_FILE,
         MISSING_BASE,
         UNSUPPORTED_STRUCTURE,

@@ -7,6 +7,7 @@ import io.github.pavanraotk.configtrace.core.model.ComparisonCell;
 import io.github.pavanraotk.configtrace.core.model.ComparisonRow;
 import io.github.pavanraotk.configtrace.core.model.ComparisonStatus;
 import io.github.pavanraotk.configtrace.core.model.Origin;
+import io.github.pavanraotk.configtrace.core.model.FileColumn;
 import java.awt.Component;
 import java.awt.Font;
 import java.util.Set;
@@ -26,6 +27,8 @@ final class MatrixCellRenderer extends DefaultTableCellRenderer {
 
     MatrixCellRenderer(Set<String> revealedKeys) {
         this.revealedKeys = revealedKeys;
+        // Show values as text: Swing would otherwise render one that starts with <html>, and load its images.
+        putClientProperty("html.disable", Boolean.TRUE);
     }
 
     @Override
@@ -65,7 +68,10 @@ final class MatrixCellRenderer extends DefaultTableCellRenderer {
                 setFont(table.getFont().deriveFont(Font.ITALIC));
             }
             if (cell.source() != null) {
-                setToolTipText(cell.origin().label() + ": " + fileName(cell.source().filePath()) + ":" + cell.source().line());
+                // Selected files can share a name, so show where each one is (CT-103).
+                FileColumn file = model.fileAt(modelColumn);
+                String shown = file == null ? fileName(cell.source().filePath()) : file.displayPath();
+                setToolTipText(cell.origin().label() + ": " + shown + ":" + cell.source().line());
             }
         }
         return this;

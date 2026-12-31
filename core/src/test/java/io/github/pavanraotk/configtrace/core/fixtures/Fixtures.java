@@ -51,6 +51,11 @@ final class Fixtures {
         }
     }
 
+    /** Reads one file by its path inside the fixtures folder. */
+    static String read(String relativePath) {
+        return read(ROOT.resolve(relativePath));
+    }
+
     private static String read(Path path) {
         try {
             return Files.readString(path, StandardCharsets.UTF_8);

@@ -4,6 +4,8 @@ package io.github.pavanraotk.configtrace.core.model;
 public enum Origin {
     /** Declared in the base configuration (Base column only). */
     BASE("base"),
+    /** Declared in an independently compared file (manual comparison). Implies no inheritance. */
+    DECLARED("declared"),
     /** Defined in base configuration and not overridden. */
     INHERITED("inherited"),
     /** Defined in both base and profile configuration. */
@@ -27,6 +29,6 @@ public enum Origin {
 
     /** Returns true if the cell holds a value that can be compared. */
     public boolean hasComparableValue() {
-        return this == BASE || this == INHERITED || this == OVERRIDE || this == PROFILE_ONLY;
+        return this == BASE || this == DECLARED || this == INHERITED || this == OVERRIDE || this == PROFILE_ONLY;
     }
 }

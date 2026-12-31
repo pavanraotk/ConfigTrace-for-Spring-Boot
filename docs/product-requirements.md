@@ -5,10 +5,10 @@
 |---|---|
 | Product ID | CT-001 |
 | Product name | ConfigTrace for Spring Boot (short form: ConfigTrace) |
-| PRD version | 1.2 |
-| Target release | v0.1.0 |
-| Date | 13 December 2026 |
-| Status | Ready for technical design |
+| PRD version | 1.3 |
+| Target release | v0.1.1 |
+| Date | 31 December 2026 |
+| Status | v0.1.0 released; v0.1.1 implemented |
 | Platform | IntelliJ IDEA |
 | Product category | Developer productivity |
 | Distribution | JetBrains Marketplace |
@@ -156,6 +156,9 @@ The initial release will not:
 | US-013 | As a developer, I want to compare multiple microservices. | P2 |
 | US-014 | As a developer, I want to copy selected matrix rows to the clipboard with sensitive values masked. | P0 |
 
+| US-015 | As a developer, I want to know that runtime overrides are not part of the comparison. | P0 (v0.1.1) |
+| US-016 | As a developer, I want to compare configuration files I pick from different folders and modules. | P0 (v0.1.1) |
+
 P0: Required for MVP.
 P1: Post-MVP enhancement.
 P2: Future consideration.
@@ -185,7 +188,7 @@ The default discovery location shall be `src/main/resources`.
 
 Users shall be able to select an alternative configuration directory.
 
-The MVP shall analyse one configuration root at a time. Configuration files from different microservices must not be silently merged.
+Automatic discovery shall analyse one configuration root at a time. Files from several folders can be compared with manual selection (FR-015). Configuration files from different microservices must not be silently merged.
 
 Generated files and build output directories shall be excluded from automatic discovery.
 
@@ -483,6 +486,35 @@ Copying shall be available from the matrix context menu and the standard copy ke
 
 File-based report export remains a post-MVP enhancement (US-011).
 
+### FR-014: Configuration scope notice (CT-101, v0.1.1)
+
+A persistent notice above the matrix shall state, in both modes, that only file-based configuration is analysed and that runtime overrides from environment variables, system properties, command-line arguments and external configuration sources are not evaluated.
+
+It shall not suggest that an override was detected, need dismissing, or be mixed with diagnostics.
+
+### FR-015: Manual file selection (CT-102, CT-103, v0.1.1)
+
+Users shall be able to switch from automatic discovery (the default) to a manual selection of local `.yml`, `.yaml` and `.properties` files, from any folder and with any file name.
+
+- Files can be added, removed and reordered; the same physical file can be selected only once.
+- Each file has an editable column label with a suggested default. Labels shall not be blank, or equal to another label or fixed column when ignoring case and spacing.
+- Labels are display text. They shall never be interpreted as Spring profiles.
+- The full source path is shown in the column header tooltip.
+
+### FR-016: Independent comparison semantics (CT-104, v0.1.1)
+
+Each selected file is an independent source. Its column shows what the file declares, not the effective configuration of a running application.
+
+- Rows are the union of supported keys across the files, matched with the same key normalisation as FR-003.
+- A cell is Declared, Absent or Unsupported. Inherited, Override and Profile-only do not apply, whatever the file names, and the Inherited filter is disabled.
+- Statuses follow FR-006 with no Base: Same, Different, Absent (missing from at least one file) and Unknown.
+- A missing, unreadable, invalid or unsupported file keeps its column, is Unsupported throughout, and has a diagnostic. It does not affect the other files' values.
+- Masking, search, source navigation, unsaved edits and copying work as in automatic mode. Copied text names the file behind each label.
+
+### FR-017: Project settings (CT-105, v0.1.1)
+
+The mode, selected files, labels and column order shall be stored per project in the local workspace file. Paths inside the project are stored relative to it. Configuration values shall never be stored. Switching modes shall keep the other mode's choices.
+
 ## 9. User experience requirements
 
 ### Primary interface
@@ -678,6 +710,13 @@ The domain model is a design proposal and may evolve during implementation.
 | AT-028 | User copies rows that include a revealed sensitive value | Clipboard content contains the masked value only |
 | AT-029 | User copies with a filter active | Only visible rows and selected profiles are copied, as a Markdown table or TSV |
 
+| AT-030 | User switches modes or refreshes | Scope notice stays visible; diagnostics are unaffected |
+| AT-031 | Three files named `application.yml` are selected | One column each, with distinct labels, no inheritance, and path tooltips |
+| AT-032 | The same file is selected twice, directly or through a symbolic link | Second selection is skipped |
+| AT-033 | A selected file is deleted, renamed or invalid | Column is kept as Unsupported, with a diagnostic |
+| AT-034 | Label is blank or differs from another only in case or spacing | Rejected before comparing |
+| AT-035 | Project is reopened | Mode, files, labels and order are restored |
+
 ## 14. Release criteria
 
 The MVP is considered ready for public release when:
@@ -713,6 +752,13 @@ Marketplace approval is an external dependency and is not part of the internal e
 - Relaxed-binding key normalisation.
 - Sanitised copy to clipboard.
 
+### v0.1.1 — Manual comparison
+
+- Configuration scope notice.
+- Manual selection and independent comparison of files from different folders and modules.
+- Custom column labels and ordering.
+- Per-project persistence of the mode and selection.
+
 ### v0.1.x — Fast follow
 
 - Multi-document YAML support (`---` separated documents and `spring.config.activate.on-profile`). Competitors already support it and it is common in real projects, so leaving it unsupported for long would frequently trigger unsupported-feature diagnostics.
@@ -731,7 +777,7 @@ Marketplace approval is an external dependency and is not part of the internal e
 - Multiple active profiles.
 - Supported local configuration imports.
 - Configuration metadata integration (used to explain properties, not as a validation or linting feature).
-- Multi-module analysis.
+- Multi-module analysis with automatic discovery (manual comparison across modules shipped in v0.1.1).
 
 ### v1.0.0 — Configuration intelligence
 

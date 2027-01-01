@@ -5,10 +5,10 @@
 |---|---|
 | Product ID | CT-001 |
 | Product name | ConfigTrace for Spring Boot (short form: ConfigTrace) |
-| PRD version | 1.3 |
-| Target release | v0.1.1 |
-| Date | 31 December 2026 |
-| Status | v0.1.0 released; v0.1.1 implemented |
+| PRD version | 1.4 |
+| Target release | v0.1.2 |
+| Date | 2 January 2027 |
+| Status | v0.1.1 released; v0.1.2 implemented |
 | Platform | IntelliJ IDEA |
 | Product category | Developer productivity |
 | Distribution | JetBrains Marketplace |
@@ -158,6 +158,7 @@ The initial release will not:
 
 | US-015 | As a developer, I want to know that runtime overrides are not part of the comparison. | P0 (v0.1.1) |
 | US-016 | As a developer, I want to compare configuration files I pick from different folders and modules. | P0 (v0.1.1) |
+| US-017 | As a developer, I want to browse large configurations as a collapsible hierarchy. | P0 (v0.1.2) |
 
 P0: Required for MVP.
 P1: Post-MVP enhancement.
@@ -367,7 +368,7 @@ An absent property must not automatically be classified as an error. Its value m
 
 The plugin shall support:
 
-- Case-insensitive property-key search.
+- Case-insensitive search by all or part of a property key, in canonical form or as written in the files, with the number of matches (CT-201, v0.1.2).
 - Filtering by absent properties.
 - Filtering by differing properties.
 - Filtering by inherited values.
@@ -514,6 +515,16 @@ Each selected file is an independent source. Its column shows what the file decl
 ### FR-017: Project settings (CT-105, v0.1.1)
 
 The mode, selected files, labels and column order shall be stored per project in the local workspace file. Paths inside the project are stored relative to it. Configuration values shall never be stored. Switching modes shall keep the other mode's choices.
+
+### FR-018: Tree view (CT-202 to CT-206, v0.1.2)
+
+Users shall be able to switch between the flat table (the default) and a hierarchy of the same rows, grouped by canonical key. The choice is stored per project.
+
+- The tree is a presentation of the existing analysis result. Switching shall not analyse again, and both views show the same values, origins, statuses and masking.
+- Groups have no values. A key that is both a value and a parent is a group whose first child, labelled "(value)", holds its value.
+- A collapsed group shows how many properties inside it are Different (FR-006), whatever filters are active.
+- During a search, groups that lead to a match are open and cannot be collapsed. Clearing the search restores the previous expansion.
+- Copying a group copies the matching properties inside it, masked as in FR-009.
 
 ## 9. User experience requirements
 
@@ -758,6 +769,11 @@ Marketplace approval is an external dependency and is not part of the internal e
 - Manual selection and independent comparison of files from different folders and modules.
 - Custom column labels and ordering.
 - Per-project persistence of the mode and selection.
+
+### v0.1.2 — Large configurations
+
+- Tree view with expandable groups and difference counts.
+- Search match count, and search within the tree.
 
 ### v0.1.x — Fast follow
 

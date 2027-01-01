@@ -18,6 +18,8 @@ import io.github.pavanraotk.configtrace.core.model.Diagnostic;
 import io.github.pavanraotk.configtrace.core.model.FileColumn;
 import io.github.pavanraotk.configtrace.core.model.IndependentSource;
 import io.github.pavanraotk.configtrace.core.model.Origin;
+import io.github.pavanraotk.configtrace.core.tree.PropertyNode;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -133,6 +135,24 @@ class FixtureProjectTest {
         String fixturePath = "multi-module-service/" + path;
         return IndependentSource.of(new FileColumn(label, fixturePath, path),
                 ConfigurationFile.independent(fixturePath, Fixtures.read(fixturePath)).orElseThrow());
+    }
+
+    @Test
+    void largeServiceKeepsEveryRowInTheTree() { // CT-202: 1,000+ properties, four layers, YAML and properties
+        ComparisonResult result = analyze("large-service/src/main/resources");
+
+        assertTrue(result.complete(), () -> "Unexpected diagnostics: " + result.diagnostics());
+        assertTrue(result.rows().size() >= 1000, () -> result.rows().size() + " rows");
+        PropertyNode root = PropertyNode.treeOf(result.rows());
+        List<ComparisonRow> shown = new ArrayList<>();
+        root.forEachRow(shown::add);
+        assertEquals(result.rows().size(), shown.size());
+        assertEquals(Set.copyOf(result.rows()), Set.copyOf(shown));
+        assertEquals(result.count(ComparisonStatus.DIFFERENT), root.differences());
+        // declared as max-attempts in YAML and maxAttempts in properties
+        assertEquals(Origin.OVERRIDE, row(result, "billing.client.retry.max-attempts").cell("prod").origin());
+        // a value in prod and a parent everywhere
+        assertEquals(Origin.PROFILE_ONLY, row(result, "billing.client.retry").cell("prod").origin());
     }
 
     @Test

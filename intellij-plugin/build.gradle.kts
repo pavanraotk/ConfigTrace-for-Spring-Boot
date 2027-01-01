@@ -63,6 +63,13 @@ intellijPlatform {
     }
 }
 
+// The large synthetic fixture is shared with the engine's tests.
+tasks.test {
+    val fixtures = rootProject.layout.projectDirectory.dir("core/src/test/resources/fixtures")
+    inputs.dir(fixtures)
+    systemProperty("configtrace.fixtures", fixtures.asFile.absolutePath)
+}
+
 // Sandbox IDE that opens one of the synthetic projects in examples/ (default: payments-service).
 //   ./gradlew :intellij-plugin:runIdeExample -Pexample=broken-service
 val exampleProject = providers.gradleProperty("example").orElse("payments-service")

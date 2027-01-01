@@ -359,14 +359,12 @@ public class TreeViewTest extends BasePlatformTestCase {
         assertFalse(found, found.contains("username"));
     }
 
+    /** Selects the cell directly: Swing's handling of a mouse press needs a display, which CI does not have. */
     private void doubleClick(JTable table, int row, int column) {
+        table.changeSelection(row, column, false, false);
         Rectangle cell = table.getCellRect(row, column, true);
-        for (int clicks = 1; clicks <= 2; clicks++) {
-            for (int id : new int[] {MouseEvent.MOUSE_PRESSED, MouseEvent.MOUSE_RELEASED, MouseEvent.MOUSE_CLICKED}) {
-                table.dispatchEvent(new MouseEvent(table, id, System.currentTimeMillis(), MouseEvent.BUTTON1_DOWN_MASK,
-                        cell.x + cell.width - 5, cell.y + cell.height / 2, clicks, false, MouseEvent.BUTTON1));
-            }
-        }
+        table.dispatchEvent(new MouseEvent(table, MouseEvent.MOUSE_CLICKED, System.currentTimeMillis(), 0,
+                cell.x + cell.width - 5, cell.y + cell.height / 2, 2, false, MouseEvent.BUTTON1));
     }
 
     private void assertOpened(String file, int line) {

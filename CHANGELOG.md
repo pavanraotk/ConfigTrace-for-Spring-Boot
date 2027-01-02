@@ -2,7 +2,7 @@
 
 The Marketplace release notes are in `<change-notes>` in `intellij-plugin/src/main/resources/META-INF/plugin.xml`.
 
-## 0.1.2 (unreleased)
+## 0.1.2 (2027-01-02)
 
 ### Added
 

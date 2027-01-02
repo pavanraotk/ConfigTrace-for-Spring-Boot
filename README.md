@@ -85,6 +85,8 @@ Set **View** to **Tree** to group properties by the parts of their keys. It work
 - Copying a selected group copies the matching properties inside it. With nothing selected, every matching property is copied, including those in closed groups.
 - Flat is the default. Your choice is remembered per project.
 
+![Searching for datasource in the tree view: 2 of 10 properties match, and only the spring.datasource branch is shown, opened](docs/images/tree-search.png)
+
 ### Diagnostics
 
 When something can't be analysed reliably, ConfigTrace says so instead of guessing. Affected cells show **Unsupported**, the row status is **Unknown**, and each diagnostic points to a file and line:

@@ -1,0 +1,373 @@
+# Synthetic: generated names and values for performance and regression tests (v0.1.2). Not a real service.
+accounts:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+billing:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+catalog:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+checkout:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+fraud:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+inventory:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+ledger:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+notifications:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+orders:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+payments:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+refunds:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+shipping:
+  cache:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  client:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  database:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  messaging:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  scheduler:
+    pool:
+      max-size: 5
+    debug:
+      trace: true
+  security:
+    pool:
+      max-size: 5
+    debug:
+      trace: true

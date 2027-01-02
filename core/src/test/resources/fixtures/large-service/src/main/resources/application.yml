@@ -1,0 +1,1669 @@
+# Synthetic: generated names and values for performance and regression tests (v0.1.2). Not a real service.
+accounts:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.accounts.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.accounts.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.accounts.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.accounts.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.accounts.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.accounts.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+billing:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.billing.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.billing.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.billing.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.billing.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.billing.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.billing.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+catalog:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.catalog.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.catalog.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.catalog.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.catalog.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.catalog.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.catalog.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+checkout:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.checkout.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.checkout.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.checkout.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.checkout.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.checkout.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.checkout.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+fraud:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.fraud.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.fraud.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.fraud.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.fraud.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.fraud.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.fraud.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+inventory:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.inventory.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.inventory.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.inventory.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.inventory.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.inventory.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.inventory.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+ledger:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.ledger.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.ledger.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.ledger.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.ledger.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.ledger.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.ledger.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+notifications:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.notifications.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.notifications.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.notifications.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.notifications.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.notifications.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.notifications.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+orders:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.orders.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.orders.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.orders.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.orders.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.orders.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.orders.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+payments:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.payments.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.payments.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.payments.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.payments.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.payments.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.payments.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+refunds:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.refunds.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.refunds.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.refunds.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.refunds.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.refunds.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.refunds.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+shipping:
+  cache:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://cache.shipping.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  client:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://client.shipping.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  database:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://database.shipping.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  messaging:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://messaging.shipping.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  scheduler:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://scheduler.shipping.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2
+  security:
+    enabled: true
+    pool:
+      max-size: 20
+      min-idle: 2
+      timeout:
+        connect: 1000
+        read: 5000
+    retry:
+      max-attempts: 3
+      backoff:
+        initial: 100
+        multiplier: 2
+        max: 2000
+    endpoint:
+      url: http://security.shipping.example.invalid
+      username: svc
+      password: synthetic-base
+    metrics:
+      enabled: true
+      tags:
+        team: platform
+        tier: 2

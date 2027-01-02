@@ -7,6 +7,7 @@ Screenshots and short GIFs for the main README and the JetBrains Marketplace lis
 | File | Shows | Example |
 |---|---|---|
 | `matrix.png` | The IDE with `application-dev.yml` open and ConfigTrace below: every row and profile, with inherited, override, profile-only and absent values and a masked secret | `payments-service` |
+| `tree-view.png` | Tree view: some groups open, others closed with their number of differences, and a masked secret | `payments-service`, **View** set to **Tree** |
 | `inherited-vs-override.png` | `payment.timeout` selected after a double-click on its prod cell: the editor has jumped to the override in `application-prod.properties` | `payments-service` |
 | `masked-secrets.png` | Composite of two crops of the matrix (Property to prod columns): the password row masked by default, then revealed on request | `payments-service`, password row selected |
 | `diagnostics.png` | The IDE with the invalid `application-dev.yml` open: Unsupported cells, Unknown status and the diagnostics list | `broken-service` |
@@ -25,7 +26,7 @@ Marketplace previews are close to 16:10, so capture the whole IDE window, not a 
 3. Capture the window without its shadow (on macOS, `screencapture -o -l <window-id>`), then crop off the window's title bar (the top 84 pixels on a Retina display) so the IDE's own toolbar is not shown.
 4. Move the mouse pointer out of the window first, and click away from the search field so no text cursor shows.
 
-The listing order on the Marketplace is matrix, manual-comparison, select-files, inherited-vs-override, masked-secrets, diagnostics.
+The listing order on the Marketplace is matrix, tree-view, manual-comparison, select-files, inherited-vs-override, masked-secrets, diagnostics.
 
 ## Guidelines
 

@@ -49,8 +49,9 @@ final class MatrixTableModel extends AbstractTableModel {
         return column >= FIRST_VALUE_COLUMN && !isStatusColumn(column);
     }
 
-    ComparisonCell cellAt(int modelRow, int column) {
-        return isValueColumn(column) ? rows.get(modelRow).cell(valueColumns.get(column - FIRST_VALUE_COLUMN)) : null;
+    /** Returns a row's cell in a column, or null if the column does not hold values. */
+    ComparisonCell cell(ComparisonRow row, int column) {
+        return isValueColumn(column) ? row.cell(valueColumns.get(column - FIRST_VALUE_COLUMN)) : null;
     }
 
     @Override

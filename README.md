@@ -66,11 +66,24 @@ The mode, files, column names and order are remembered per project in your local
 - **Spring relaxed binding:** `apiUrl`, `api-url` and `api_url` are treated as the same property.
 - **Go to source:** jump from any cell to the line that declares the value.
 - **Choose profiles:** compare all profiles or just the ones you pick; your choice survives a refresh.
-- **Search and filters:** search by key, and filter by absent, differing, inherited or unsupported values.
+- **Flat or tree view:** one row per property, or an expandable hierarchy for large files. See [Tree view](#tree-view).
+- **Search and filters:** search by all or part of a key, such as `spring.datasource`, and filter by absent, differing, inherited or unsupported values. Case is ignored, and only keys are searched, never values.
 - **Secrets masked by default:** in the matrix, in search, and in anything you copy.
 - **Copy to clipboard:** copy rows as a Markdown table or tab-separated values, ready to paste into a PR or spreadsheet.
 - **Honest diagnostics:** invalid files, ambiguous precedence and Spring features ConfigTrace doesn't support are always reported, never silently ignored.
 - **Unsaved edits included:** reads what's open in the editor, not just what's saved to disk.
+
+### Tree view
+
+Set **View** to **Tree** to group properties by the parts of their keys. It works in both modes, with the same columns, values, filters and masking as the flat table:
+
+![The tree view with spring.datasource open, a masked password, and other groups closed with their number of differences](docs/images/tree-view.png)
+
+- Closed groups show how many properties inside them are Different. The count covers the whole group, whatever filters are on.
+- A property that is both a value and a parent, such as `logging.level` next to `logging.level.root`, shows its own value as **(value)** inside the group.
+- While you search, every group that leads to a match is open and stays open. Clearing the search restores the groups as they were.
+- Copying a selected group copies the matching properties inside it. With nothing selected, every matching property is copied, including those in closed groups.
+- Flat is the default. Your choice is remembered per project.
 
 ### Diagnostics
 
@@ -141,6 +154,7 @@ ConfigTrace shows what your local configuration files declare. It is not a Sprin
 |---|---|
 | v0.1.0 | Configuration comparison matrix in IntelliJ |
 | v0.1.1 | Manual comparison of selected files, custom column names, configuration scope notice |
+| v0.1.2 | Tree view and better search for large configurations |
 | v0.1.x | Multi-document YAML support |
 | v0.2.0 | Standalone CLI (Markdown and JSON output for pull requests and CI) and report export |
 | v0.3.0 | Automatic refresh, profile groups, local config imports, multi-module analysis |

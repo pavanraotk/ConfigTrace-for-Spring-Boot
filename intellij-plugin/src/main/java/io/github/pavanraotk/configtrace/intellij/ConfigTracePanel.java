@@ -40,6 +40,7 @@ import com.intellij.ui.components.JBScrollPane;
 import com.intellij.ui.table.JBTable;
 import com.intellij.util.ui.JBUI;
 import com.intellij.util.ui.StatusText;
+import com.intellij.util.ui.WrapLayout;
 import io.github.pavanraotk.configtrace.core.analysis.ConfigurationAnalyzer;
 import io.github.pavanraotk.configtrace.core.analysis.IndependentFileAnalyzer;
 import io.github.pavanraotk.configtrace.core.export.MatrixExporter;
@@ -51,7 +52,9 @@ import io.github.pavanraotk.configtrace.core.model.ComparisonStatus;
 import io.github.pavanraotk.configtrace.core.model.Diagnostic;
 import io.github.pavanraotk.configtrace.core.model.FileColumn;
 import io.github.pavanraotk.configtrace.core.model.Origin;
+import io.github.pavanraotk.configtrace.core.tree.PropertyNode;
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.FlowLayout;
 import java.awt.datatransfer.StringSelection;
 import java.awt.event.ActionListener;
@@ -60,17 +63,22 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.stream.IntStream;
 import javax.swing.DefaultListModel;
 import javax.swing.Icon;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.RowFilter;
+import javax.swing.TransferHandler;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.JTableHeader;
 import javax.swing.table.TableRowSorter;
@@ -103,18 +111,33 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
             return new JBTableHeader() {
                 @Override
                 public String getToolTipText(@NotNull MouseEvent e) {
-                    int column = columnAtPoint(e.getPoint());
-                    return column < 0 ? null : columnToolTip(convertColumnIndexToModel(column));
+                    return columnToolTip(this, e);
                 }
             };
         }
     };
     private final TableRowSorter<MatrixTableModel> sorter = new TableRowSorter<>(tableModel);
     private final Set<String> revealedKeys = new HashSet<>();
+    private final PropertyTreeTable treeTable =
+            new PropertyTreeTable(tableModel, new MatrixCellRenderer(tableModel, revealedKeys)) {
+                @Override
+                protected @NotNull JTableHeader createDefaultTableHeader() {
+                    return new JBTableHeader() {
+                        @Override
+                        public String getToolTipText(@NotNull MouseEvent e) {
+                            return columnToolTip(this, e);
+                        }
+                    };
+                }
+            };
+    /** Holds both views, so that the hidden one also follows theme changes. */
+    private final CardLayout viewCards = new CardLayout();
+    private final JPanel matrix = new JPanel(viewCards);
     /** Profiles the user turned off (US-010). Stored as exclusions so profiles added later are compared by default. */
     private final Set<String> excludedProfiles = new TreeSet<>();
 
     private final SearchTextField search = new SearchTextField(false);
+    private final JBLabel matchLabel = new JBLabel();
     private final JBCheckBox absentFilter = new JBCheckBox("Absent");
     private final JBCheckBox differentFilter = new JBCheckBox("Different");
     private final JBCheckBox inheritedFilter = new JBCheckBox("Inherited");
@@ -122,6 +145,7 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
     private final InlineBanner scopeBanner =
             new InlineBanner(SCOPE_NOTICE, EditorNotificationPanel.Status.Info).showCloseButton(false);
     private final ComboBox<AnalysisMode> modeSelector = new ComboBox<>(AnalysisMode.values());
+    private final ComboBox<ViewMode> viewSelector = new ComboBox<>(ViewMode.values());
     private final ActionLink selectFilesLink = new ActionLink("Select files…", (ActionListener) e -> chooseFiles());
     private final JBLabel rootLabel = new JBLabel();
     private final JBLabel profilesLabel = new JBLabel();
@@ -144,18 +168,23 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         this.root = root;
 
         table.setRowSorter(sorter);
-        table.setDefaultRenderer(Object.class, new MatrixCellRenderer(revealedKeys));
+        table.setDefaultRenderer(Object.class, new MatrixCellRenderer(tableModel, revealedKeys));
         table.setShowGrid(false);
-        table.getEmptyText().setText("Refresh to analyse configuration");
-        table.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getClickCount() == 2) {
-                    navigateToSelectedCell();
+        for (JBTable view : List.of(table, treeTable)) {
+            // Swing's own copy would write out whole rows, secrets included. Copying goes through copy() only.
+            view.setTransferHandler(new TransferHandler(null));
+            view.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    if (e.getClickCount() == 2) {
+                        navigateToSelectedCell();
+                    }
                 }
-            }
-        });
+            });
+        }
+        setEmptyText("Refresh to analyse configuration");
 
+        search.getTextEditor().getEmptyText().setText("Search keys");
         search.addDocumentListener(new DocumentAdapter() {
             @Override
             protected void textChanged(@NotNull DocumentEvent e) {
@@ -166,8 +195,9 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
             filter.addActionListener(e -> applyFilters());
         }
 
-        JPanel filters = new JPanel(new FlowLayout(FlowLayout.LEFT, JBUI.scale(8), 0));
+        JPanel filters = new JPanel(new WrapLayout(FlowLayout.LEFT, JBUI.scale(8), 0));
         filters.add(search);
+        filters.add(matchLabel);
         filters.add(new JBLabel("Show only:"));
         filters.add(absentFilter);
         filters.add(differentFilter);
@@ -191,6 +221,19 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         JPanel source = new JPanel(new FlowLayout(FlowLayout.LEFT, JBUI.scale(8), 0));
         source.add(modeLabel);
         source.add(modeSelector);
+        JBLabel viewLabel = new JBLabel("View:");
+        viewLabel.setLabelFor(viewSelector);
+        viewSelector.setRenderer(new SimpleListCellRenderer<>() {
+            @Override
+            public void customize(
+                    @NotNull JList<? extends ViewMode> list, ViewMode view, int index, boolean selected, boolean focused) {
+                setText(view == null ? "" : view.label());
+            }
+        });
+        viewSelector.setSelectedItem(settings.view());
+        viewSelector.addActionListener(e -> setView(viewSelector.getItem()));
+        source.add(viewLabel);
+        source.add(viewSelector);
         source.add(selectFilesLink);
         source.add(rootLabel);
         info.add(profilesLabel);
@@ -200,7 +243,9 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         header.add(filters, BorderLayout.SOUTH);
 
         JBSplitter splitter = new JBSplitter(true, 0.8f);
-        splitter.setFirstComponent(new JBScrollPane(table));
+        matrix.add(new JBScrollPane(table), ViewMode.FLAT.name());
+        matrix.add(new JBScrollPane(treeTable), ViewMode.TREE.name());
+        splitter.setFirstComponent(matrix);
         JBList<String> diagnostics = new JBList<>(diagnosticsModel);
         diagnostics.getEmptyText().setText("No diagnostics");
         splitter.setSecondComponent(new JBScrollPane(diagnostics));
@@ -215,6 +260,35 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         setToolbar(createToolbar().getComponent());
         updateRootLabel();
         updateModeControls();
+        showView();
+    }
+
+    /** Switches between the flat and tree views of the current result, without analysing again (CT-203). */
+    void setView(ViewMode view) {
+        if (view == null || view == settings.view()) {
+            return;
+        }
+        settings.setView(view);
+        viewSelector.setSelectedItem(view);
+        showView();
+    }
+
+    private void showView() {
+        viewCards.show(matrix, settings.view().name());
+        applyFilters();
+    }
+
+    private boolean tree() {
+        return settings.view() == ViewMode.TREE;
+    }
+
+    private JBTable activeTable() {
+        return tree() ? treeTable : table;
+    }
+
+    private void setEmptyText(String text) {
+        table.getEmptyText().setText(text);
+        treeTable.getEmptyText().setText(text);
     }
 
     private boolean manual() {
@@ -251,11 +325,17 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
     private void resetResult() {
         result = null;
         revealedKeys.clear();
-        tableModel.setResult(null);
+        setRows(null);
+        matchLabel.setText("");
         diagnosticsModel.clear();
         summaryLabel.setText("");
         summaryLabel.setIcon(null);
         updateProfilesLabel();
+    }
+
+    private void setRows(ComparisonResult shown) {
+        tableModel.setResult(shown);
+        treeTable.setRows(shown == null ? List.of() : shown.rows());
     }
 
     private void updateModeControls() {
@@ -267,8 +347,10 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         inheritedFilter.setToolTipText(manual ? "Selected files are compared independently, so nothing is inherited" : null);
     }
 
-    private String columnToolTip(int modelColumn) {
-        FileColumn file = tableModel.fileAt(modelColumn);
+    /** Manual mode: the full path of the file a column stands for (CT-103). */
+    private String columnToolTip(JTableHeader header, MouseEvent e) {
+        int column = header.columnAtPoint(e.getPoint());
+        FileColumn file = column < 0 ? null : tableModel.fileAt(header.getTable().convertColumnIndexToModel(column));
         return file == null ? null : ConfigFileCollector.fullPath(file.path());
     }
 
@@ -280,10 +362,16 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
                 AllIcons.Actions.AddFile, this::chooseFiles, this::manual));
         group.add(new ProfilesGroup());
         group.addSeparator();
+        group.add(action("Expand All", "Open every property group in the tree view",
+                AllIcons.Actions.Expandall, treeTable::expandAll, this::canExpandAndCollapse));
+        group.add(action("Collapse All", "Close every property group in the tree view",
+                AllIcons.Actions.Collapseall, treeTable::collapseAll, this::canExpandAndCollapse));
+        group.addSeparator();
 
         DumbAwareAction copyMarkdown = action("Copy as Markdown", "Copy selected or visible rows as a Markdown table (secrets masked)",
                 AllIcons.Actions.Copy, () -> copy(MatrixExporter.Format.MARKDOWN));
         copyMarkdown.registerCustomShortcutSet(CommonShortcuts.getCopy(), table, this);
+        copyMarkdown.registerCustomShortcutSet(CommonShortcuts.getCopy(), treeTable, this);
         group.add(copyMarkdown);
         group.add(action("Copy as TSV", "Copy selected or visible rows as tab-separated values (secrets masked)",
                 AllIcons.FileTypes.Text, () -> copy(MatrixExporter.Format.TSV)));
@@ -293,6 +381,11 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         ActionToolbar toolbar = ActionManager.getInstance().createActionToolbar("ConfigTrace", group, false);
         toolbar.setTargetComponent(this);
         return toolbar;
+    }
+
+    /** During a search every group is open and stays open (CT-204). */
+    boolean canExpandAndCollapse() {
+        return tree() && query().isEmpty();
     }
 
     private static DumbAwareAction action(String text, String description, Icon icon, Runnable runnable) {
@@ -342,7 +435,7 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
     void refresh() {
         int current = ++generation;
         Function<ProgressIndicator, Analysis> analysis = manual() ? manualAnalysis() : automaticAnalysis();
-        table.getEmptyText().setText("Analysing configuration…");
+        setEmptyText("Analysing configuration…");
 
         new Task.Backgroundable(project, "Analysing Spring Boot configuration", true) {
             private Analysis analysed;
@@ -362,7 +455,7 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
             @Override
             public void onCancel() {
                 if (!disposed && current == generation) {
-                    table.getEmptyText().setText("Analysis cancelled");
+                    setEmptyText("Analysis cancelled");
                 }
             }
         }.queue();
@@ -370,7 +463,7 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
 
     private void show(ComparisonResult analysed, List<Diagnostic> collectionDiagnostics) {
         result = analysed;
-        tableModel.setResult(analysed);
+        setRows(analysed);
         applyFilters();
 
         diagnosticsModel.clear();
@@ -389,61 +482,106 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
                 + different + " different · " + absent + " absent · " + unknown + " unknown"
                 + (analysed.complete() ? "" : " · analysis incomplete, see diagnostics"));
         summaryLabel.setIcon(analysed.complete() ? null : AllIcons.General.Warning);
+    }
 
-        StatusText empty = table.getEmptyText();
-        if (!analysed.hasBase()) {
-            if (analysed.fileColumns().isEmpty()) {
-                empty.setText("No files selected");
-                empty.appendLine("Select files…", SimpleTextAttributes.LINK_PLAIN_ATTRIBUTES, e -> chooseFiles());
-            } else if (analysed.rows().isEmpty()) {
-                empty.setText("The selected files have no properties to compare; see diagnostics");
-            } else {
-                empty.setText("No properties match the current search and filters");
+    private void updateEmptyText(StatusText empty) {
+        boolean filesMode = !result.hasBase();
+        if (!result.rows().isEmpty()) {
+            String query = query();
+            empty.setText(query.isEmpty()
+                    ? "No properties match the current filters"
+                    : "No property keys match \"" + query + "\"" + (anyStatusFilter() ? " and the current filters" : ""));
+            if (!query.isEmpty()) {
+                empty.appendLine("Clear search", SimpleTextAttributes.LINK_PLAIN_ATTRIBUTES, e -> search.setText(""));
             }
+        } else if (filesMode && result.fileColumns().isEmpty()) {
+            empty.setText("No files selected");
+            empty.appendLine("Select files…", SimpleTextAttributes.LINK_PLAIN_ATTRIBUTES, e -> chooseFiles());
+        } else if (filesMode) {
+            empty.setText("The selected files have no properties to compare; see diagnostics");
         } else if (root == null || !root.isValid()) {
             empty.setText("Configuration folder " + ConfigFileCollector.DEFAULT_ROOT + " not found. Choose a folder from the toolbar.");
-        } else if (analysed.rows().isEmpty() && analysed.discoveredProfiles().isEmpty() && analysed.diagnostics().size() <= 1) {
+        } else if (result.discoveredProfiles().isEmpty() && result.diagnostics().size() <= 1) {
             empty.setText("No supported configuration files (application*.yml, *.yaml, *.properties) found");
         } else {
-            empty.setText("No properties match the current search and filters");
+            empty.setText("No properties to compare");
         }
+    }
+
+    private String query() {
+        return search.getText().trim();
+    }
+
+    private boolean anyStatusFilter() {
+        return absentFilter.isSelected() || differentFilter.isSelected() || inheritedFilterActive() || unknownFilter.isSelected();
+    }
+
+    private boolean inheritedFilterActive() {
+        return inheritedFilter.isEnabled() && inheritedFilter.isSelected();
+    }
+
+    /** The search text and checkboxes as one condition, used by both views (CT-201). */
+    private Predicate<ComparisonRow> rowFilter() {
+        String query = query().toLowerCase(Locale.ROOT);
+        boolean absent = absentFilter.isSelected();
+        boolean different = differentFilter.isSelected();
+        boolean inherited = inheritedFilterActive();
+        boolean unknown = unknownFilter.isSelected();
+        boolean anyStatusFilter = anyStatusFilter();
+        return row -> matchesKey(row, query)
+                && (!anyStatusFilter
+                        || (absent && row.has(ComparisonStatus.ABSENT))
+                        || (different && row.has(ComparisonStatus.DIFFERENT))
+                        || (inherited && row.hasOrigin(Origin.INHERITED))
+                        || (unknown && row.has(ComparisonStatus.UNKNOWN)));
+    }
+
+    /** Searches keys only, never values (FR-007), both in canonical form and as written in the files. */
+    private static boolean matchesKey(ComparisonRow row, String lowerCaseQuery) {
+        return row.key().toLowerCase(Locale.ROOT).contains(lowerCaseQuery)
+                || row.originalKeys().stream().anyMatch(key -> key.toLowerCase(Locale.ROOT).contains(lowerCaseQuery));
     }
 
     private void applyFilters() {
-        String query = search.getText().trim().toLowerCase(Locale.ROOT);
-        boolean absent = absentFilter.isSelected();
-        boolean different = differentFilter.isSelected();
-        boolean inherited = inheritedFilter.isEnabled() && inheritedFilter.isSelected();
-        boolean unknown = unknownFilter.isSelected();
-        boolean anyStatusFilter = absent || different || inherited || unknown;
+        Predicate<ComparisonRow> filter = rowFilter();
+        boolean searching = !query().isEmpty();
+        // Only the visible view is updated; showView() brings the other one up to date when it is chosen.
+        if (tree()) {
+            treeTable.setFilter(filter, searching);
+        } else {
+            sorter.setRowFilter(new RowFilter<>() {
+                @Override
+                public boolean include(Entry<? extends MatrixTableModel, ? extends Integer> entry) {
+                    return filter.test(tableModel.row(entry.getIdentifier()));
+                }
+            });
+        }
+        if (result == null) {
+            return;
+        }
+        long matches = result.rows().stream().filter(filter).count();
+        matchLabel.setText(searching || anyStatusFilter() ? matches + " of " + result.rows().size() + " properties" : "");
+        updateEmptyText(activeTable().getEmptyText());
+    }
 
-        sorter.setRowFilter(new RowFilter<>() {
-            @Override
-            public boolean include(Entry<? extends MatrixTableModel, ? extends Integer> entry) {
-                ComparisonRow row = tableModel.row(entry.getIdentifier());
-                // Search keys only, never values (FR-007).
-                if (!query.isEmpty() && !row.key().toLowerCase(Locale.ROOT).contains(query)) {
-                    return false;
-                }
-                if (!anyStatusFilter) {
-                    return true;
-                }
-                return (absent && row.has(ComparisonStatus.ABSENT))
-                        || (different && row.has(ComparisonStatus.DIFFERENT))
-                        || (inherited && row.hasOrigin(Origin.INHERITED))
-                        || (unknown && row.has(ComparisonStatus.UNKNOWN));
-            }
-        });
+    /** The property in a row of the active view, or null for a group in the tree view. */
+    private ComparisonRow rowAt(int viewRow) {
+        if (tree()) {
+            PropertyNode node = treeTable.nodeAt(viewRow);
+            return node == null ? null : node.row();
+        }
+        return tableModel.row(table.convertRowIndexToModel(viewRow));
     }
 
     void navigateToSelectedCell() {
-        int viewRow = table.getSelectedRow();
-        int viewColumn = table.getSelectedColumn();
-        if (viewRow < 0 || viewColumn < 0) {
+        JBTable view = activeTable();
+        int viewRow = view.getSelectedRow();
+        int viewColumn = view.getSelectedColumn();
+        ComparisonRow row = viewRow < 0 || viewColumn < 0 ? null : rowAt(viewRow);
+        if (row == null) {
             return;
         }
-        int modelColumn = table.convertColumnIndexToModel(viewColumn);
-        ComparisonCell cell = tableModel.cellAt(table.convertRowIndexToModel(viewRow), modelColumn);
+        ComparisonCell cell = cellToOpen(row, view.convertColumnIndexToModel(viewColumn));
         if (cell == null || cell.source() == null) {
             return; // FR-008: no valid source location
         }
@@ -451,6 +589,20 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         if (file != null) {
             new OpenFileDescriptor(project, file, Math.max(cell.source().line() - 1, 0), 0).navigate(true);
         }
+    }
+
+    /** The clicked cell. For the property name, which belongs to no single file, the first column that declares it. */
+    private ComparisonCell cellToOpen(ComparisonRow row, int modelColumn) {
+        if (modelColumn != MatrixTableModel.KEY_COLUMN) {
+            return tableModel.cell(row, modelColumn);
+        }
+        for (int column = 0; column < tableModel.getColumnCount(); column++) {
+            ComparisonCell cell = tableModel.cell(row, column);
+            if (cell != null && cell.source() != null) {
+                return cell;
+            }
+        }
+        return null;
     }
 
     private void chooseRoot() {
@@ -469,29 +621,38 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
         if (result == null) {
             return;
         }
-        List<ComparisonRow> rows = new ArrayList<>();
-        int[] selected = table.getSelectedRows();
-        if (selected.length > 0) {
-            for (int viewRow : selected) {
-                rows.add(tableModel.row(table.convertRowIndexToModel(viewRow)));
-            }
-        } else {
-            for (int viewRow = 0; viewRow < table.getRowCount(); viewRow++) {
-                rows.add(tableModel.row(table.convertRowIndexToModel(viewRow)));
-            }
-        }
+        List<ComparisonRow> rows = tree() ? treeRowsToCopy() : flatRowsToCopy();
         String text = MatrixExporter.export(format, result, rows);
         CopyPasteManager.getInstance().setContents(new StringSelection(text));
     }
 
-    private void toggleReveal() {
-        for (int viewRow : table.getSelectedRows()) {
-            ComparisonRow row = tableModel.row(table.convertRowIndexToModel(viewRow));
-            if (row.sensitive() && !revealedKeys.remove(row.key())) {
+    private List<ComparisonRow> flatRowsToCopy() {
+        int[] selected = table.getSelectedRows();
+        return (selected.length > 0 ? IntStream.of(selected) : IntStream.range(0, table.getRowCount()))
+                .mapToObj(this::rowAt)
+                .toList();
+    }
+
+    /** A selected group stands for the matching properties inside it. With no selection, copies every match. */
+    private List<ComparisonRow> treeRowsToCopy() {
+        Map<String, ComparisonRow> rows = new LinkedHashMap<>(); // a group and its children may both be selected
+        for (int viewRow : treeTable.getSelectedRows()) {
+            treeTable.nodeAt(viewRow).forEachRow(row -> rows.put(row.key(), row));
+        }
+        if (rows.isEmpty()) {
+            treeTable.shownRoot().forEachRow(row -> rows.put(row.key(), row));
+        }
+        return List.copyOf(rows.values());
+    }
+
+    void toggleReveal() {
+        for (int viewRow : activeTable().getSelectedRows()) {
+            ComparisonRow row = rowAt(viewRow);
+            if (row != null && row.sensitive() && !revealedKeys.remove(row.key())) {
                 revealedKeys.add(row.key());
             }
         }
-        table.repaint();
+        activeTable().repaint();
     }
 
     /** Turns a profile on or off and re-runs the analysis; the choice survives Refresh (FR-010). */
@@ -644,6 +805,16 @@ final class ConfigTracePanel extends SimpleToolWindowPanel implements Disposable
     @TestOnly
     List<String> diagnostics() {
         return Collections.list(diagnosticsModel.elements());
+    }
+
+    @TestOnly
+    PropertyTreeTable treeTable() {
+        return treeTable;
+    }
+
+    @TestOnly
+    JBLabel matchLabel() {
+        return matchLabel;
     }
 
     @TestOnly

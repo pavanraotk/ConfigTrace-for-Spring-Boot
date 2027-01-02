@@ -1,0 +1,301 @@
+# Synthetic: generated names and values for performance and regression tests (v0.1.2). Not a real service.
+accounts:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+billing:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+catalog:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+checkout:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+fraud:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+inventory:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+ledger:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+notifications:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+orders:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+payments:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+refunds:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
+shipping:
+  cache:
+    pool:
+      timeout:
+        read: 5000
+  client:
+    pool:
+      timeout:
+        read: 5000
+  database:
+    pool:
+      timeout:
+        read: 5000
+  messaging:
+    pool:
+      timeout:
+        read: 5000
+  scheduler:
+    pool:
+      timeout:
+        read: 5000
+  security:
+    pool:
+      timeout:
+        read: 5000
